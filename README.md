@@ -1,17 +1,48 @@
 # AFTER.
 
+<img src="images/couverture-carree.png" width="420" alt="AFTER.">
+
 Le party game qui réunit 28 jeux de soirée, en français et en anglais. Un seul téléphone qui tourne, ou chacun le sien avec un QR code. Pour adultes.
 
-## L'utiliser
+## L'ouvrir
 
-- **Par lien** : https://evolify-artefacts.github.io/after/
-- **Dans une page (widget)** :
+**https://evolify-artefacts.github.io/after/** : rien à installer, pas de compte.
+
+## L'installer comme une app
+
+L'icône carrée arrive sur l'écran d'accueil et l'appli s'ouvre en plein écran.
+
+- **iPhone** : ouvre le lien dans Safari, puis **Partager > Sur l'écran d'accueil**.
+- **Android** : ouvre le lien dans Chrome, puis **menu ⋮ > Installer l'application**.
+- **Ordinateur** : dans Chrome ou Edge, icône d'installation à droite de la barre d'adresse.
+
+## Le widget
+
+<img src="images/widget-carre.png" width="150" alt="Widget carré"> <img src="images/widget-moyen.png" width="316" alt="Widget moyen">
+
+**Widget iPhone** (iOS 26.4 ou plus récent, avec l'appli Claude) : télécharge `widget/widget.js` et `widget/widget.json`, joins-les à une conversation dans l'appli Claude sur l'iPhone et écris « Crée ce widget avec ces fichiers, sans rien changer ». Le petit format carré ressemble à une icône d'app et ouvre l'appli d'un appui.
+
+**Sur un site**, le carré cliquable :
+
+```html
+<iframe src="https://evolify-artefacts.github.io/after/widget/" title="AFTER." style="width:170px;height:170px;border:0"></iframe>
+```
+
+ou l'appli entière :
 
 ```html
 <iframe src="https://evolify-artefacts.github.io/after/" title="AFTER." style="width:100%;height:760px;border:0;border-radius:24px" allow="clipboard-write; web-share; screen-wake-lock"></iframe>
 ```
 
-- **Ta propre version** : bouton **Use this template** en haut du dépôt, puis **Settings > Pages > Deploy from a branch > main > Save**. Ton appli est en ligne une minute plus tard. Rien à installer, rien à compiler.
+## En faire ta version
+
+Bouton **Use this template** en haut du dépôt, puis **Settings > Pages > Deploy from a branch > main > Save**. Ton appli est en ligne une minute plus tard. Pour que le widget ouvre ta version, remplace l'adresse au début de `widget/widget.js` (ligne `const PLAY`).
+
+## Les images
+
+<img src="images/ecran-1.png" width="180" alt="L’accueil et ses 28 jeux"> <img src="images/ecran-2.png" width="180" alt="Tu préfères ?"> <img src="images/ecran-3.png" width="180" alt="Je n’ai jamais">
+
+Dans `images/` : la couverture carrée (1080 × 1080), les captures d'écran et les trois tailles du widget. `thumb.png` est l'aperçu du lien (1200 × 630).
 
 ## Jouer à plusieurs téléphones
 
