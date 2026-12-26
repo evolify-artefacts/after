@@ -39,19 +39,23 @@
   const QUOTAS = { truth: 60, action: 50, coin: 40, wyr: 45, who: 60, price: 30, never: 60, lie: 20, duel: 20, flag: 40, rank: 15, story: 30, dark: 80, five: 25, court: 12, deep: 18 };
 
   /* consignes par paquet : [fr, en] ; durée indicative en secondes ; interaction attendue */
-  /* ——— les familles : ce qu'on voit à l'accueil. Une famille mélange ses jeux, ou n'en garde qu'un ——— */
+  /* ——— les familles : une famille = un seul jeu, un nom, une couleur, un paquet. « x » : la variante, une carte sur cinq au plus ——— */
   const GROUPS = [
-    { k: 'pointe', mk: 'point', m: ['point', 'who', 'coin'], name: ['On se désigne', 'Point the finger'], desc: ['3, 2, 1, tout le monde pointe quelqu’un.', '3, 2, 1, everyone points at someone.'] },
-    { k: 'verite', mk: 'tod', m: ['tod', 'bottle'], name: ['Action ou Vérité', 'Truth or Dare'], desc: ['Chacun son tour, ou à la bouteille.', 'Take turns, or let the bottle pick.'] },
-    { k: 'jamais', mk: 'never', m: ['never', 'move'], name: ['Je n’ai jamais', 'Never have I ever'], desc: ['Un doigt levé, une chaise qui bouge : tout se voit.', 'A raised finger, a chair that moves: it all shows.'] },
-    { k: 'camp', mk: 'wyr', m: ['wyr', 'yesno', 'flag', 'hot', 'price'], name: ['Choisis ton camp', 'Pick a side'], desc: ['Dilemmes, oui ou non, red flags, pour combien.', 'Dilemmas, yes or no, red flags, how much.'] },
-    { k: 'couette', mk: 'dark', m: ['dark'], name: ['Sous la couette', 'Under the covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
-    { k: 'ring', mk: 'clash', m: ['clash', 'duel', 'court'], name: ['Le ring', 'The ring'], desc: ['Deux joueurs s’affrontent, la table tranche.', 'Two players face off, the table decides.'] },
-    { k: 'plume', mk: 'anon', m: ['anon', 'fill', 'judge', 'guess'], name: ['Écrit en secret', 'Written in secret'], desc: ['Chacun écrit, on lit tout, on démasque.', 'Everyone writes, we read it all, then unmask.'] },
-    { k: 'bazar', mk: 'bazar', m: ['bazar', 'five', 'rank'], name: ['Le grand bazar', 'Total mayhem'], desc: ['Vite, on répond, on classe, on prend un gage.', 'Quick answers, rankings and forfeits.'] },
-    { k: 'dossiers', mk: 'story', m: ['story', 'deep'], name: ['Les dossiers', 'The files'], desc: ['Histoires vraies et questions qui comptent.', 'True stories and questions that matter.'] },
-    { k: 'bluff', mk: 'impostor', m: ['impostor', 'lie'], name: ['Les menteurs', 'The liars'], desc: ['Un imposteur, un mensonge : à vous de trouver.', 'An impostor, a lie: find them.'] }
+    { k: 'pointe', mk: 'point', x: 'coin', col: '#FF926B', m: ['point', 'who', 'coin'], name: ['On se désigne', 'Point the finger'], desc: ['3, 2, 1, tout le monde pointe quelqu’un.', '3, 2, 1, everyone points at someone.'] },
+    { k: 'verite', mk: 'tod', x: 'bottle', col: '#FF91B6', m: ['tod', 'bottle'], name: ['Action ou Vérité', 'Truth or Dare'], desc: ['Chacun son tour, ou à la bouteille.', 'Take turns, or let the bottle pick.'] },
+    { k: 'jamais', mk: 'never', x: 'move', col: '#8BE1C5', m: ['never', 'move'], name: ['Je n’ai jamais', 'Never have I ever'], desc: ['Un doigt levé, une chaise qui bouge : tout se voit.', 'A raised finger, a chair that moves: it all shows.'] },
+    { k: 'camp', mk: 'wyr', x: 'price', col: '#758BFF', m: ['wyr', 'yesno', 'flag', 'hot', 'price'], name: ['Choisis ton camp', 'Pick a side'], desc: ['Dilemmes, oui ou non, red flags, pour combien.', 'Dilemmas, yes or no, red flags, how much.'] },
+    { k: 'couette', mk: 'dark', col: '#FF91B6', m: ['dark'], name: ['Sous la couette', 'Under the covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
+    { k: 'ring', mk: 'clash', x: 'court', col: '#FFD568', m: ['clash', 'duel', 'court'], name: ['Le ring', 'The ring'], desc: ['Deux joueurs s’affrontent, la table tranche.', 'Two players face off, the table decides.'] },
+    { k: 'plume', mk: 'anon', x: 'guess', col: '#BEA1FF', m: ['anon', 'fill', 'judge', 'guess'], name: ['Écrit en secret', 'Written in secret'], desc: ['Chacun écrit, on lit tout, on démasque.', 'Everyone writes, we read it all, then unmask.'] },
+    { k: 'bazar', mk: 'bazar', x: 'rank', col: '#D5F875', m: ['bazar', 'five', 'rank'], name: ['Le grand bazar', 'Total mayhem'], desc: ['Vite, on répond, on classe, on prend un gage.', 'Quick answers, rankings and forfeits.'] },
+    { k: 'dossiers', mk: 'story', col: '#FF926B', m: ['story', 'deep'], name: ['Les dossiers', 'The files'], desc: ['Histoires vraies et questions qui comptent.', 'True stories and questions that matter.'] },
+    { k: 'bluff', mk: 'impostor', col: '#8BE1C5', m: ['impostor', 'lie'], name: ['Les menteurs', 'The liars'], desc: ['Un imposteur, un mensonge : à vous de trouver.', 'An impostor, a lie: find them.'] }
   ];
+  /* chaque mécanique porte le nom et la couleur de son jeu ; « one » garde le nom de la mécanique pour les cartes perso */
+  GROUPS.forEach(g => g.m.forEach(m => { const o = MODES[m]; o.fam = g.k; o.one = o.name; o.name = g.name; o.desc = g.desc; o.col = g.col; }));
+  MODES.chaos.fam = 'chaos';
+
   const DECKS = {
     truth: { inst: ['Réponds à voix haute.', 'Answer out loud.'], dur: 60, act: 'answer' },
     action: { inst: ['Le groupe juge la performance.', 'The group judges the performance.'], dur: 60, act: 'perform' },

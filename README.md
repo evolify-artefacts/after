@@ -2,7 +2,7 @@
 
 <img src="images/couverture-carree.png" width="420" alt="AFTER.">
 
-Le party game qui réunit 28 jeux de soirée, en français et en anglais. Un seul téléphone qui tourne, ou chacun le sien avec un QR code. Pour adultes.
+Le party game qui réunit dix jeux de soirée et plus de 3 000 cartes, en français et en anglais. Un seul téléphone qui tourne, ou chacun le sien avec un QR code. Pour adultes.
 
 ## L'ouvrir
 
@@ -42,7 +42,7 @@ Pour jouer, aucun compte GitHub. Pour ta version, soit **Code > Download ZIP** (
 
 ## Les images
 
-<img src="images/ecran-1.png" width="180" alt="L’accueil et ses 28 jeux"> <img src="images/ecran-2.png" width="180" alt="Tu préfères ?"> <img src="images/ecran-3.png" width="180" alt="Je n’ai jamais">
+<img src="images/ecran-1.png" width="180" alt="L’accueil et ses dix jeux"> <img src="images/ecran-2.png" width="180" alt="Choisis ton camp"> <img src="images/ecran-3.png" width="180" alt="Je n’ai jamais">
 
 Dans `images/` : la couverture carrée (1080 × 1080), les captures d'écran et les trois tailles du widget. `thumb.png` est l'aperçu du lien (1200 × 630).
 

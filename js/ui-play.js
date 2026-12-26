@@ -276,9 +276,9 @@
     if (G.live) return null; if (k === 'between' && a.length < 2) k = 'give'; if (!k || (/give|secret|other/.test(k) && !a.length)) k = 'table';
     return html`<p className="where"><${Ic} n="phone" />${L(AFTER_POS[k]).replace('{n}', N(G, a[0])).replace('{m}', a[1] ? N(G, a[1]) : '')}</p>`;
   }
-  function HowTo({ mode, live, first, onOk, onNever }) {
-    const R = AFTER_RULES[mode], st = live ? R.many : R.one;
-    return html`<div className="howto"><${Masc} k=${mode} c="hm" /><div>${first && html`<p className="ins">${t('newG')}</p>`}<h2>${L(MODES[mode].name)}</h2></div><ol className="steps">${st.map((s, k) => html`<li key=${k}><b>${k + 1}</b><span>${L(s)}</span></li>`)}</ol>${onOk && html`<button className="btn go full" onClick=${onOk}>${t('gotIt')}</button>`}${onNever && html`<button className="lnk" onClick=${onNever}>${t('noHow')}</button>`}</div>`;
+  function HowTo({ mode, live, first, game, onOk, onNever }) {
+    const R = AFTER_RULES[mode], fam = MODES[mode].fam, gr = (first || game) && AFTER_GAME_RULES[fam], mk = gr ? C.GROUPS.find(g => g.k === fam).mk : mode, st = gr || (live ? R.many : R.one);
+    return html`<div className="howto"><${Masc} k=${mk} c="hm" /><div>${first && html`<p className="ins">${t('newG')}</p>`}<h2>${L(MODES[mode].name)}</h2></div><ol className="steps">${st.map((s, k) => html`<li key=${k}><b>${k + 1}</b><span>${L(s)}</span></li>`)}</ol>${onOk && html`<button className="btn go full" onClick=${onOk}>${t('gotIt')}</button>`}${onNever && html`<button className="lnk" onClick=${onNever}>${t('noHow')}</button>`}</div>`;
   }
 
   /* ——— la carte ——— */
