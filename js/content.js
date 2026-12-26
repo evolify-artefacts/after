@@ -93,10 +93,12 @@
     deep: [['Depuis quand penses-tu ça ?', 'How long have you felt that way?'], ['Qui d’autre le sait ?', 'Who else knows?'], ['Quelqu’un ici a vécu la même chose ?', 'Has anyone here been through the same?']],
     dark: [['Et aujourd’hui, tu répondrais pareil ?', 'Would you say the same today?'], ['Leçon retenue, ou pas du tout ?', 'Lesson learned, or not at all?']],
     never: [['Une anecdote ? Facultative, mais attendue.', 'Got a story? Optional, but expected.']],
-    who: [['La personne la plus désignée peut se défendre en une phrase.', 'The most-picked player gets one sentence in their defence.']],
     hot: [['La personne la plus isolée prend la parole.', 'Whoever’s most alone in their score takes the floor.']],
     flag: [['Quelqu’un ici fait exactement ça. Qui ?', 'Someone here does exactly this. Who?']]
   };
+
+  /* les relances en plus, voir cards-27.js */
+  for (const k in window.AFTER_FOLLOW || {}) FOLLOW[k] = (FOLLOW[k] || []).concat(window.AFTER_FOLLOW[k]);
 
   /* ——— Listes typées : chaque valeur entre dans la phrase sans accord à recalculer ——— */
   const V = s => s.trim().split('\n').map(l => l.split('|'));
@@ -368,7 +370,7 @@ une réunion sans raison|a meeting with no purpose`)
     const meta = cards.filter(c => !(c.instFr && c.instEn && c.minPlayers >= 2 && c.interaction && c.duration && c.weight && c.consent && c.constraints)); add('meta', !meta.length, meta.map(c => c.id).join(' ') || '22 champs');
     const ax = cards.filter(c => AXES.some(a => !(c.ax[a] >= 0 && c.ax[a] <= 5)) || !AXES.some(a => c.ax[a] > 0)); add('axes', !ax.length, ax.map(c => c.id).join(' ') || '0–5');
     const vr = cards.filter(c => tokens(c.fr).vars.concat(tokens(c.en).vars).some(v => !VARS[v]) || (!c.custom && tokens(c.fr).all.sort().join() !== tokens(c.en).all.sort().join())); add('vars', !vr.length, vr.map(c => c.id).join(' ') || Object.keys(VARS).length + ' listes');
-    const names = { 1: 'Arthur', 2: 'Emma', 3: 'Hugo' }, un = [];
+    const names = { 1: 'Adam', 2: 'Emma', 3: 'Hugo' }, un = [];
     cards.forEach(c => ['fr', 'en'].forEach(l => { const t = resolve(c[l], { lang: l, name: i => names[i], gender: () => '', map: { A: 1, B: 2, C: 3 }, vars: {} }); if (/[{}]|undefined|\bnull\b/.test(t) || / de (un|une|des) /.test(t)) un.push(c.id); }));
     add('resolve', !un.length, uniq(un).join(' ') || 'ok');
     const th = cards.filter(c => c.themes.some(t => !THEMES.includes(t))); add('themes', !th.length, th.map(c => c.id).join(' ') || THEMES.length + ' thèmes');

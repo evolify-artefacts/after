@@ -18,6 +18,8 @@ L'icône carrée arrive sur l'écran d'accueil et l'appli s'ouvre en plein écra
 - **Android** : ouvre le lien dans Chrome, puis **menu ⋮ > Installer l'application**.
 - **Ordinateur** : dans Chrome ou Edge, icône d'installation à droite de la barre d'adresse.
 
+Après une première ouverture avec du réseau, elle marche aussi **sans réseau** sur un seul téléphone. À plusieurs téléphones, il faut du réseau.
+
 ## Le widget
 
 <img src="images/widget-carre.png" width="150" alt="Widget carré"> <img src="images/widget-moyen.png" width="316" alt="Widget moyen">
@@ -54,6 +56,8 @@ Les téléphones se parlent par des relais MQTT publics et gratuits, listés dan
 
 - `index.html`, `css/`, `js/` : l'appli
 - `js/cards-*.js` : les cartes, `js/i18n.js` : les textes
+- `sw.js` : la copie qui permet de jouer sans réseau
+- `outils/version.cjs` : à lancer après une modification (`node outils/version.cjs`), pour que tout le monde reçoive la même version
 - `vendor/` : React, htm et le générateur de QR code
 
 ## Licence

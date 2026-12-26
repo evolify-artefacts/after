@@ -72,11 +72,15 @@
     return m.filter(k => MODES[k] && MODES[k].min <= n);
   }
   /* pendant un même tirage, chaque paquet n'est calculé qu'une fois ; « mark » le remet à zéro */
-  let memo = null;
+  let memo = null; const parJeu = new WeakMap();
+  /* les cartes d'un jeu, triées une seule fois */
+  function ofMode(ctx, mode) { let o = parJeu.get(ctx.cards); if (!o) parJeu.set(ctx.cards, o = {}); return o[mode] || (o[mode] = ctx.cards.filter(c => mode === 'bottle' ? c.deck === 'bottle' : MODES[mode].decks.includes(c.deck))); }
+  /* reste-t-il une carte ? on s'arrête à la première trouvée */
+  const any = (s, ctx, mode, seenToo) => ofMode(ctx, mode).some(c => (seenToo || !s.seen[c.id]) && groupOk(s, c, ctx) && castable(s, c));
   function pool(s, ctx, mode, seenToo) {
     const m = MODES[mode], k = mode + (seenToo ? '+' : ''), M = memo && memo.s === s ? memo.m : null;
     if (M && M[k]) return M[k];
-    const r = ctx.cards.filter(c => (mode === 'bottle' ? c.deck === 'bottle' : m.decks.includes(c.deck)) && groupOk(s, c, ctx) && castable(s, c) && (seenToo || !s.seen[c.id]));
+    const r = ofMode(ctx, mode).filter(c => (seenToo || !s.seen[c.id]) && groupOk(s, c, ctx) && castable(s, c));
     if (M) M[k] = r; return r;
   }
   function wordPool(s, seenToo) { return window.AFTER_WORDS.filter(w => seenToo || !s.seen[w.id]); }
@@ -176,7 +180,7 @@
     if (mode === 'court') { const o = shuffle(s, present(s).filter(p => p.id !== k.active[0]).map(p => p.id)); out.roles = { pros: o[0], def: o[1] || null }; out.pen = ri(s, 6); }
     return out;
   }
-  function availableModes(s, ctx, seenToo) { return modesOn(s).filter(m => m === 'impostor' ? wordPool(s, seenToo).length : pool(s, ctx, m, seenToo).length); }
+  function availableModes(s, ctx, seenToo) { return modesOn(s).filter(m => m === 'impostor' ? wordPool(s, seenToo).length : any(s, ctx, m, seenToo)); }
   /* ——— les jeux : une famille est un seul jeu, toutes ses cartes sont dans le même paquet ——— */
   const FAM = Object.fromEntries(C.GROUPS.map(g => [g.k, g])), famOf = m => MODES[m].fam;
   /* dans un jeu : on tire au poids du paquet, et la variante (pièce, bouteille, prix…) sort une fois sur cinq, jamais deux fois de suite */
@@ -278,9 +282,40 @@
     const bad = [i.card, ...(i.multi || []).map(m => m.card), ...Object.values(i.alt || {}).map(k => k.card)].filter(Boolean).some(id => { const c = ctx.byId(id); return !c || !groupOk(s, c, ctx) || !castable(s, c) || (i.active || []).some(p => { const pl = s.players.find(x => x.id === p); return pl && !allows(pl, c, true); }) || Object.values(i.map || {}).some(p => { const pl = s.players.find(x => x.id === p); return pl && !allows(pl, c, false); }); });
     if (bad) redraw(s, ctx); return bad;
   }
+  /* ——— mémoire des votes : totaux connus de tous, et choix nominatifs seulement quand les noms ont été affichés ——— */
+  const duoKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+  function record(s, i, o) {
+    const S = s.st || (s.st = { p: {}, duo: {}, big: null, split: null }), n = o.n, tot = Object.values(n).reduce((a, x) => a + x, 0); if (!tot) return;
+    const me = id => S.p[id] || (S.p[id] = { f: 0, alone: 0, done: 0, never: 0 }), snap = () => ({ card: i.card, map: { ...i.map }, vars: { ...i.vars } }), rows = Object.entries(n).sort((a, b) => b[1] - a[1]);
+    if (o.deck === 'point' || o.deck === 'who') {
+      S.pt = (S.pt || 0) + 1; rows.forEach(([id, x]) => { if (s.names[id]) me(id).f += x; });
+      if (tot >= 3 && rows[0][1] > 1 && (!rows[1] || rows[1][1] < rows[0][1]) && s.names[rows[0][0]]) { const v = rows[0][1] / tot + rows[0][1] / 100; if (!S.big || v >= S.big.v) S.big = { v, a: rows[0][0], n: rows[0][1], t: tot, ...snap() }; }
+      return;
+    }
+    if (!['wyr', 'yesno', 'flag', 'never'].includes(o.deck)) return;
+    if (tot >= 4 && rows.length > 1) { const a = rows[0][1], b = rows[1][1], v = b / tot + tot / 1000; if (b / tot >= .4 && (!S.split || v >= S.split.v)) S.split = { v, n: a, t: b, ...snap() }; }
+    if (!o.votes) return; const V = Object.entries(o.votes).filter(x => x[1] != null && s.names[x[0]]); if (V.length < 2) return;
+    V.forEach(([id, x]) => { if (V.length > 2 && n[x] === 1) me(id).alone++; if (o.deck === 'never') { if (x === '1') me(id).done++; else me(id).never++; } });
+    for (let a = 0; a < V.length; a++) for (let b = a + 1; b < V.length; b++) { const k = duoKey(V[a][0], V[b][0]), d = S.duo[k] || (S.duo[k] = [0, 0]); d[1]++; if (V[a][1] === V[b][1]) d[0]++; }
+  }
+  /* titres mérités d'abord, le reste au hasard ; « why » garde la preuve */
+  function awards(s) {
+    const S = s.st || { p: {}, duo: {} }, P = s.players, aw = {}, why = {}, best = (f, min) => { const e = P.filter(p => !aw[p.id]).map(p => [p.id, f(S.p[p.id] || { f: 0, alone: 0, done: 0, never: 0 }, p.id)]).sort((a, b) => b[1] - a[1])[0]; return e && e[1] >= min ? e : null; };
+    const give = (k, e) => { if (e) { aw[e[0]] = k; why[e[0]] = { k, n: e[1] }; } };
+    if (s.bluff && P.some(p => p.id === s.bluff)) give('bluff', [s.bluff, 1]);
+    give('main', best(x => x.f, 3)); give('mvp', best((x, id) => s.pts[id] || 0, 1)); give('case', best(x => x.done, 2)); give('law', best(x => x.alone, 1)); give('champ', best((x, id) => s.wins[id] || 0, 1)); give('saint', best(x => x.done ? 0 : x.never, 3)); if (S.pt >= 4 && P.length > 2) give('ghost', best(x => x.f ? 0 : S.pt, 1));
+    const rest = shuffle(s, ['story', 'plot', 'chaos', 'meme', 'philo', 'unex', 'armor', 'lore']); P.forEach((p, i) => { if (!aw[p.id]) aw[p.id] = rest[i % rest.length]; });
+    const duo = Object.entries(S.duo).map(([k, v]) => [...k.split('|'), ...v]).filter(d => d[3] >= 3 && d.slice(0, 2).every(id => P.some(p => p.id === id))), facts = [];
+    if (S.big && P.some(p => p.id === S.big.a)) facts.push({ k: 'big', ...S.big });
+    const hi = duo.slice().sort((a, b) => b[2] / b[3] - a[2] / a[3] || b[3] - a[3])[0], lo = duo.filter(d => d !== hi).sort((a, b) => a[2] / a[3] - b[2] / b[3] || b[3] - a[3])[0];
+    if (hi && hi[2] / hi[3] >= .6) facts.push({ k: 'twins', a: hi[0], b: hi[1], n: hi[2], t: hi[3] });
+    if (lo && lo[2] / lo[3] <= .4) facts.push({ k: 'opp', a: lo[0], b: lo[1], n: lo[2], t: lo[3] });
+    if (S.split) facts.push({ k: 'split', ...S.split });
+    return { aw, why, facts };
+  }
   const award = (s, id, n) => { s.pts[id] = (s.pts[id] || 0) + (n || 1); };
   function eligibleCount(s, ctx) { return ctx.cards.filter(c => modesOn(s).some(m => MODES[m].decks.includes(c.deck)) && groupOk(s, c, ctx) && castable(s, c)).length; }
 
-  const api = { PRESETS, HOT_AX, EV, famOf, axObj, create, next, prev, playMode, chooseSide, playFavs, resetDeck, addPlayer, removePlayer, recheck, redraw, allows, groupOk, castable, modesOn, availableModes, pool, buildEvent, push, award, eligibleCount, involved, autoPhase, rnd, shuffle, hashSeed };
+  const api = { PRESETS, HOT_AX, EV, famOf, axObj, create, next, prev, playMode, chooseSide, playFavs, resetDeck, addPlayer, removePlayer, recheck, redraw, allows, groupOk, castable, modesOn, availableModes, pool, buildEvent, push, award, record, awards, eligibleCount, involved, autoPhase, rnd, shuffle, hashSeed };
   window.AFTER_ENGINE = api; if (typeof module !== 'undefined') module.exports = api;
 })();

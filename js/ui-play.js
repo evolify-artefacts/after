@@ -252,21 +252,40 @@
     const c = G.card(i.card); if (!c) return html`<p>…</p>`;
     if (c.deck === 'coin') return html`<${Coin} G=${G} />`;
     const tx = text(G, i), F = m => html`<${Fit} text=${tx} max=${m} />`;
-    if (c.deck === 'wyr') return html`<${Vote} G=${G} b=${b} />`;
+    const suite = html`<${Follow} G=${G} c=${c} b=${b} />`;
+    if (c.deck === 'wyr') return html`<${Vote} G=${G} b=${b} />${suite}`;
     if (c.deck === 'rank') return html`${html`<p className="d" style=${{ fontSize: 'clamp(20px,5.600vw,26px)' }}>${tx}</p>`}${c.blind && html`<p className="ins">${t('blindD')}</p>`}<${Rank} G=${G} />`;
     if (c.deck === 'five') return html`${F(44)}<${Timer} G=${G} secs=${G.set.fiveSec}>${G.host || can(G, a) ? u.res === undefined ? html`<div className="two"><button className="btn" onClick=${() => G.act('res', true)}>${t('done')}</button><button className="btn alt" onClick=${() => G.act('res', false)}>${t('fail')}</button></div>` : html`<p className="center d" style=${{ fontSize: 28 }}>${t(u.res ? 'done' : 'fail')}</p>` : html`<p className="center"><b>${t('timeup')}</b></p>`}<//>`;
-    if (c.deck === 'lie') return html`${F(40)}<p className="ins">${L([c.instFr, c.instEn])}</p><${Lie} G=${G} b=${b} />`;
-    if (c.deck === 'court') return html`${F(38)}<${Court} G=${G} b=${b} />`;
-    if (c.deck === 'clash') return html`${F(44)}<${Clash} G=${G} b=${b} />`;
+    if (c.deck === 'lie') return html`${F(40)}<p className="ins">${L([c.instFr, c.instEn])}</p><${Lie} G=${G} b=${b} />${suite}`;
+    if (c.deck === 'court') return html`${F(38)}<${Court} G=${G} b=${b} />${suite}`;
+    if (c.deck === 'clash') return html`${F(44)}<${Clash} G=${G} b=${b} />${suite}`;
     if (c.deck === 'anon') return html`${F(u.step === 'guess' ? 30 : 54)}<${Anon} G=${G} b=${b} />`;
     if (c.deck === 'judge') return html`${F(u.step === 'guess' ? 32 : 50)}<${Judge} G=${G} b=${b} />`;
     if (c.deck === 'bazar') return html`${F(46)}<${Gage} G=${G} />`;
     if (c.deck === 'fill') return html`${F(u.step === 'guess' ? 32 : 50)}<${Fill} G=${G} b=${b} />`;
-    if (c.deck === 'guess') return html`${F(44)}<p className="ins">${t('gQ', { n: N(G, a) })}</p><${Vote} G=${G} b=${b} />`;
+    if (c.deck === 'guess') return html`${F(44)}<p className="ins">${t('gQ', { n: N(G, a) })}</p><${Vote} G=${G} b=${b} />${suite}`;
     const ins = c.deck === 'never' && G.set.drink === 'free' ? t('d_never_free') : c.deck === 'never' && G.set.drink === 'points' ? t('d_never_points') : L([c.instFr, c.instEn]);
-    return html`${F()}${!(G.live && b) && !u.rev && html`<p className="ins">${ins}</p>`}${b && html`<${Vote} G=${G} b=${b} title=${b.q} />`}<${Follow} G=${G} c=${c} />`;
+    return html`${F()}${!(G.live && b) && !u.rev && html`<p className="ins">${ins}</p>`}${b && html`<${Vote} G=${G} b=${b} title=${b.q} />`}<${Follow} G=${G} c=${c} b=${b} />`;
   }
-  function Follow({ G, c }) { const f = c.followups, k = G.u.fo; if (!f.length) return null; return html`${k !== undefined && html`<div className="fol" key=${k}>${L(f[k % f.length])}</div>`}${G.host && (k === undefined || f.length > 1) && !(G.live && ballot(G) && !G.u.rev) && html`<div><button type="button" className="chip" onClick=${() => { S.play('pop'); G.act('fo', k === undefined ? (G.inst.k || 0) % f.length : k + 1); }}><${Ic} n="chat" />${t('relance')}</button></div>`}`; }
+  /* relance : tirée par l'hôte parmi celles qui collent au vote ; {T} la personne la plus désignée, {S} la seule de son avis */
+  const dit = new Set(), APRES = ['duel', 'clash', 'court', 'lie', 'guess', 'price'];
+  function cibles(G, b, deck) {
+    const u = G.u, n = b ? tallyOf(b, u.rev || !G.live ? u.votes : null, u.tal) : {}, tot = Object.values(n).reduce((a, x) => a + x, 0), top = b && b.kind === 'player' ? tops(n) : [], r = { tot, T: top.length === 1 && n[top[0]] > 1 ? top[0] : null, S: null };
+    if (b && u.rev && shows(G, b) && ['wyr', 'yesno', 'flag', 'never'].includes(deck)) { const V = Object.entries(u.votes || {}).filter(x => x[1] != null), L1 = V.filter(x => n[x[1]] === 1); if (V.length > 2 && L1.length === 1 && (deck !== 'never' || L1[0][1] === '1')) r.S = L1[0][0]; }
+    return r;
+  }
+  function Follow({ G, c, b }) {
+    const f = c.followups, k = G.u.fo, box = useRef(), r = cibles(G, b, c.deck);
+    useEffect(() => { if (k && box.current) box.current.scrollIntoView({ block: 'nearest', behavior: document.body.classList.contains('still') ? 'auto' : 'smooth' }); }, [k && k.i]);
+    if (!f.length) return null;
+    const go = () => {
+      const qui = x => /\{T\}/.test(x) ? r.T : /\{S\}/.test(x) ? r.S : '', ok = f.map((x, i) => i).filter(i => qui(f[i][0]) !== null && (!k || k.i !== i));
+      let L0 = ok.filter(i => !dit.has(f[i][0])); if (!L0.length) { ok.forEach(i => dit.delete(f[i][0])); L0 = ok; } if (!L0.length) return;
+      const vis = L0.filter(i => qui(f[i][0])), L1 = vis.length && Math.random() < .6 ? vis : L0, i = L1[Math.floor(Math.random() * L1.length)]; dit.add(f[i][0]); S.play('pop'); G.act('fo', { i, p: qui(f[i][0]) || null });
+    };
+    const x = k && f[k.i], tx = x && L(x).replace(/\{[TS]\}/g, () => N(G, k.p)), wait = (G.live && b && !G.u.rev) || (APRES.includes(c.deck) && !r.tot);
+    return html`${x && html`<div className="fol" ref=${box} key=${k.i}>${UI.lang() === 'en' ? tx : C.nbsp(tx)}</div>`}${G.host && !wait && html`<div><button type="button" className="chip" onClick=${go}><${Ic} n="chat" />${t('relance')}</button></div>`}`;
+  }
 
   /* où est le téléphone, et qui le tient */
   function Where({ G }) {
@@ -278,7 +297,7 @@
   }
   function HowTo({ mode, live, first, game, onOk, onNever }) {
     const R = AFTER_RULES[mode], fam = MODES[mode].fam, gr = (first || game) && AFTER_GAME_RULES[fam], mk = gr ? C.GROUPS.find(g => g.k === fam).mk : mode, st = gr || (live ? R.many : R.one);
-    return html`<div className="howto"><${Masc} k=${mk} c="hm" /><div>${first && html`<p className="ins">${t('newG')}</p>`}<h2>${L(MODES[mode].name)}</h2></div><ol className="steps">${st.map((s, k) => html`<li key=${k}><b>${k + 1}</b><span>${L(s)}</span></li>`)}</ol>${onOk && html`<button className="btn go full" onClick=${onOk}>${t('gotIt')}</button>`}${onNever && html`<button className="lnk" onClick=${onNever}>${t('noHow')}</button>`}</div>`;
+    return html`<div className="howto"><${Masc} k=${mk} c="hm" /><div>${first && html`<p className="ins">${t('newG')}</p>`}${!game && html`<h2>${L(MODES[mode].name)}</h2>`}</div><ol className="steps">${st.map((s, k) => html`<li key=${k}><b>${k + 1}</b><span>${L(s)}</span></li>`)}</ol>${onOk && html`<button className="btn go full" onClick=${onOk}>${t('gotIt')}</button>`}${onNever && html`<button className="lnk" onClick=${onNever}>${t('noHow')}</button>`}</div>`;
   }
 
   /* ——— la carte ——— */
