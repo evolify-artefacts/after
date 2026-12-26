@@ -7,8 +7,6 @@
 window.AFTER_RAW = window.AFTER_RAW || {};
 
 AFTER_RAW.truth = `
-t07|Quelle est la raison la plus mesquine pour laquelle tu as arrêté de parler à quelqu’un ?|What’s the pettiest reason you ever stopped talking to someone?|3023000|
-t17|Quel contact dans ton téléphone porte un nom que tu aurais du mal à expliquer ?|Which contact in your phone has a name you’d struggle to explain?|4103000|re
 t24|Qu’as-tu cassé, perdu ou renversé chez quelqu’un sans jamais l’avouer ?|What have you broken, lost or spilled at someone’s place without ever owning up?|3004000|sc
 t43|Quelle est la chose la plus passive-agressive que tu aies écrite dans un message ?|What’s the most passive-aggressive thing you’ve ever typed?|4023000|re
 t49|Si {A} lisait dans tes pensées depuis le début de la soirée, qu’aurais-tu à expliquer ?|If {A} had been reading your mind all evening, what would you need to explain?|4122000|

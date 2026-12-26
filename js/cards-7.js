@@ -7,7 +7,6 @@ qw303|Qui pourrait retrouver une part de pizza dans son lit et y voir un cadeau 
 qw305|Qui pourrait garder un ongle de pied cassé « parce qu’il était impressionnant » ?|Who could keep a broken toenail because “it was a big one”?|5015000|ph
 qw306|Qui pourrait boucher les toilettes de ses beaux-parents et accuser « la plomberie d’époque » ?|Who could block the in-laws’ loo and blame “the period plumbing”?|5025000|fa
 qw310|Qui pourrait trouver un poil dans son assiette, le poser sur le côté et demander du rab ?|Who could find a hair in their dinner, park it on the side of the plate and ask for seconds?|5013000|
-qw315|Qui pourrait répondre « trop hâte ! » à une invitation à des obsèques ?|Who could reply “can’t wait!” to a funeral invitation?|5025000|re
 qw318|Qui pourrait raconter nos pires histoires à d’autres amis, sans même changer les prénoms ?|Who could be telling our worst stories to other friends without even changing the names?|3042000|sc
 qw320|Qui pourrait savoir quelque chose depuis le début de la soirée et attendre son moment ?|Who could have been sitting on some news all evening, waiting for the right moment?|2132000|sc
 qw322|Qui pourrait cacher une histoire avec quelqu’un que tout le monde ici connaît ?|Who could have dated someone we all know and never said a word?|2333000|ex,sc

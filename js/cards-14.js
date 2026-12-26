@@ -55,7 +55,6 @@ vt03|Si {A} t’embrassait là, maintenant, tu ferais quoi ? Trois secondes pour
 vt04|Que fait {A} de très sexy sans s’en rendre compte ?|What does {A} do that’s properly sexy without realising it?|1423000|am,ph
 vt05|Quel est ton plus gros mensonge en cours, là, en ce moment ? Qui y croit encore ?|What’s the biggest lie you’ve got running right now? Who still believes it?|2145101|sc
 vt06|Ton dernier ex s’assoit avec nous. Quelle est la première chose balancée sur toi ?|Your last ex sits down with us. What’s the first thing they tell us about you?|4134001|ex
-vt07|Quand as-tu fait pleurer quelqu’un exprès ? Et ça t’a fait du bien ?|When did you make someone cry on purpose? And did it feel good?|0044200|em
 vt08|Qu’est-ce que tu penses de {A} et que tu dis seulement aux autres ?|What do you think about {A} that you only ever say to other people?|2145002|sc
 vt09|Combien as-tu sur ton compte, là, à la louche ? Et ça te fait peur ou pas ?|Roughly how much is in your bank account right now? And does it scare you?|1035100|ar
 vt10|Quel est le truc le plus illégal que tu aies fait sans jamais te faire prendre ?|What’s the most illegal thing you’ve done and never got caught for?|3043001|sc
@@ -65,7 +64,6 @@ vt13|As-tu déjà pleuré pendant ou juste après l’amour ? C’était quoi, l
 vt14|Qu’est-ce que {A} a et que tu voudrais lui piquer : son corps, son couple, sa vie ? Choisis.|What does {A} have that you’d nick: their body, their relationship, their life? Pick one.|2134100|em
 vt15|Qui, dans ta famille, n’inviterais-tu pas à ton mariage ? On veut l’histoire.|Who in your family wouldn’t get invited to your wedding? We want the story.|2034200|fa
 vt16|Jusqu’où c’est allé avec quelqu’un qui était déjà en couple ? Et qui a dit stop ?|How far did it go with someone who was already taken? And who put a stop to it?|1344100|am,sc
-vt17|Une personne d’ici disparaît de ta vie demain. Laquelle te manquerait le moins ?|One person here vanishes from your life tomorrow. Who would you miss the least?|2055102|em
 vt18|Qu’est-ce que {A} sait sur toi et que tu espères ne jamais entendre à cette table ?|What does {A} know about you that you pray never comes up at this table?|3134001|sc
 vt19|Qui t’a le plus appris au lit, et quelle leçon te sert encore ?|Who taught you the most in bed, and which lesson do you still use?|2423100|se
 vt20|Qu’est-ce que tu n’oses jamais demander au lit, alors que tu y penses à chaque fois ?|What do you never dare ask for in bed, even though you think about it every time?|1425200|se,sc
@@ -81,9 +79,7 @@ vt29|Quel secret d’un ami as-tu balancé juste pour briller en soirée ?|Which
 vt30|Quelle est la chose la plus basse que tu aies faite pour de l’argent ?|What’s the lowest thing you’ve ever done for money?|3135100|ar
 vt31|Décris {A} au lit en trois mots, selon ton imagination. {A} dit combien sont justes.|Describe {A} in bed in three words, from imagination. {A} says how many are right.|4434001|se
 vt32|Quelle photo de ton téléphone pourrait détruire une relation ? Décris, ne montre pas.|Which photo in your phone could wreck a relationship? Describe it, don’t show it.|2344001|re,sc
-vt33|Quelle est la remarque la plus blessante qu’on t’ait faite au lit ?|What’s the most hurtful thing anyone has said to you in bed?|1325200|se,em
 vt34|À quelle personne as-tu fait un sale coup en disparaissant sans un mot ? Quelle était la vraie raison ?|Who did you do dirty by vanishing without a word? What was the real reason?|0134200|am
-vt35|Quelle est la pensée la plus horrible qui te soit venue à un enterrement ?|What’s the most awful thought you’ve ever had at a funeral?|4044100|em
 vt36|{A} sort avec ton ex. Au bout de combien de jours arrêtes-tu de faire semblant que ça va ?|{A} starts dating your ex. How many days before you stop pretending you’re fine?|3134100|ex
 vt37|Quel collègue as-tu déjà imaginé dans ton lit ? Donne le poste, pas le nom.|Which colleague have you pictured in your bed? Job title only, no name.|4424000|tr,se
 vt38|En amour, {A} se comporte comment ? On veut la version que personne n’ose lui dire.|What’s {A} like when they’re in love? We want the version nobody dares tell them.|2145201|am
@@ -141,9 +137,7 @@ vn13|Je n’ai jamais tenté un petit pet et compris trop tard, loin de chez moi
 vn14|Je n’ai jamais couché avec quelqu’un que je détestais.|Never have I ever slept with someone I couldn’t stand.|2433000|se
 vn15|Je n’ai jamais utilisé quelqu’un pour rendre mon ex jaloux.|Never have I ever used someone to make my ex jealous.|1234000|ex
 vn16|Je n’ai jamais eu deux dates le même soir, l’un après l’autre.|Never have I ever had two dates on the same night, back to back.|4333001|am
-vn17|Je n’ai jamais attendu un résultat de dépistage en refaisant la liste de mes conquêtes.|Never have I ever waited for an STI result while going back over my list.|3425000|se
 vn18|Je n’ai jamais quitté quelqu’un juste avant son anniversaire pour économiser le cadeau.|Never have I ever dumped someone right before their birthday to save on the present.|4144000|am,ar
-vn19|Je n’ai jamais inventé un deuil pour échapper à quelque chose.|Never have I ever made up a death to get out of something.|3045000|sc
 vn20|Je n’ai jamais enchaîné une nuit de sexe et une journée de travail sans passer par la douche.|Never have I ever gone from a night of sex to a full day at work without a shower.|4414000|se,tr
 vn21|Je n’ai jamais créé un faux profil pour piéger ou surveiller quelqu’un.|Never have I ever made a fake profile to trap or spy on someone.|2045001|re,sc
 vn22|Je n’ai jamais envoyé la même photo sexy à plusieurs personnes.|Never have I ever sent the same sexy photo to several people.|4434000|se,re

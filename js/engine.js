@@ -173,8 +173,19 @@
     return out;
   }
   function availableModes(s, ctx, seenToo) { return modesOn(s).filter(m => m === 'impostor' ? wordPool(s, seenToo).length : pool(s, ctx, m, seenToo).length); }
-  function chooseMode(s, ctx, avail, ban) {
-    const h = s.hist.slice(-4).map(x => x.mode), last = h[h.length - 1]; let L = avail.filter(m => m !== last && m !== ban); if (!L.length) L = avail;
+  /* une famille choisie : un jeu principal tient 8 cartes sur 10 ; une carte sur cinq vient d’un autre jeu de la famille, jamais la première du paquet de cinq */
+  function stay(s, ctx, avail) {
+    if (!avail.includes(s.main)) { s.main = chooseMode(s, ctx, avail, null, true); s.gn = 0; }
+    const at = s.gn % 5; if (at === 0) s.gx = 1 + ri(s, 4);
+    const rest = avail.filter(m => m !== s.main); return at === s.gx && rest.length ? chooseMode(s, ctx, rest, null, true) : s.main;
+  }
+  /* un mélange de jeux : une fois sur deux on enchaîne sur le même, trois cartes de suite au plus */
+  function again(s, avail) {
+    const h = s.hist.slice(-3), m = h.length && h[h.length - 1].mode; if (!m || !avail.includes(m) || (h.length === 3 && h.every(x => x.mode === m))) return null;
+    return rnd(s) < .5 ? m : null;
+  }
+  function chooseMode(s, ctx, avail, ban, all) {
+    const h = s.hist.slice(-4).map(x => x.mode), last = h[h.length - 1]; let L = all ? avail : avail.filter(m => m !== last && m !== ban); if (!L.length) L = avail;
     return wpick(s, L, m => {
       let w = (m === 'dark' && s.hot != null ? [0, 0, .3, .5, 1.2, 2.4][s.hot] : MODES[m].w) * (h.includes(m) ? .3 : 1) * (s.auto ? (PH[s.phase].w[m] || 1) : 1);
       if (s.modes.includes('chaos') && !s.hist.some(x => x.mode === m)) w *= 3; /* tous les jeux doivent passer */
@@ -215,7 +226,10 @@
   }
 
   /* ——— avancer / reculer ——— */
+  /* de temps en temps, le vote montre qui a choisi quoi : tiré ici pour être le même sur tous les téléphones, et annoncé avant de voter */
+  const NAMED = ['point', 'who', 'wyr', 'never', 'flag', 'yesno', 'hot', 'duel', 'clash', 'court', 'lie', 'impostor'];
   function push(s, inst) {
+    if (NAMED.includes(inst.mode)) { const l = s.hist.filter(x => NAMED.includes(x.mode)).slice(-3); if ((l.length === 3 && !l.some(x => x.show)) || (!(l.length && l[l.length - 1].show && l.length > 1 && l[l.length - 2].show) && rnd(s) < .35)) inst.show = 1; }
     inst.k = ++s.k; s.n++; s.hist.push(inst); s.idx = s.hist.length - 1;
     if (s.rule && s.n >= s.rule.until) s.rule = null; return { ok: true };
   }
@@ -230,8 +244,8 @@
     if (s.events && !only && avail.length > 1 && s.n >= 5 && s.n - s.lastEv >= (chaos ? 4 : 7) && rnd(s) < (chaos ? .4 : .28)) {
       const e = buildEvent(s, ctx, avail); if (e) { s.lastEv = s.n; s.lastEvType = e.ev; return push(s, e); }
     }
-    let left = avail.slice();
-    while (left.length) { const m = chooseMode(s, ctx, left), r = buildMode(s, ctx, m); if (r) return push(s, r); left = left.filter(x => x !== m); }
+    let left = avail.slice(), first = s.gk ? stay(s, ctx, avail) : chaos ? null : again(s, avail);
+    while (left.length) { const m = first || chooseMode(s, ctx, left), r = buildMode(s, ctx, m); first = null; if (r) { if (s.gk) s.gn++; return push(s, r); } left = left.filter(x => x !== m); }
     return { exhausted: 'seen' };
   }
   const prev = s => { if (s.idx > 0) { s.idx--; return true; } return false; };

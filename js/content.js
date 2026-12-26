@@ -156,7 +156,7 @@ des notaires|solicitors
 des dresseurs de pigeons|pigeon trainers
 des astronautes|astronauts
 des professeurs de yoga|yoga teachers
-des croque-morts|undertakers
+des clowns en grève|clowns on strike
 des juges de patinage|figure-skating judges
 des agents immobiliers|estate agents
 des clowns à la retraite|retired clowns
@@ -256,7 +256,7 @@ sans quitter une seule personne des yeux|staring at the same person throughout`)
     IMPROVISATION_TOPIC: V(`les chaussettes orphelines|orphaned socks
 une dette de 4 €|a €4 debt
 le dernier yaourt|the last yoghurt
-un héritage décevant|a disappointing inheritance
+un canapé d’occasion|a second-hand sofa
 un chien qui parle trop|a dog that talks too much
 une recette de famille ratée|a failed family recipe
 un secret que tout le monde connaît|a secret everyone knows

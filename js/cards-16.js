@@ -26,7 +26,6 @@ ug21|Où {A} a vomi pour la dernière fois ?|Where did {A} last throw up?|501400
 ug22|Avec combien de personnes {A} flirte par message en ce moment ?|How many people is {A} flirting with by text right now?|3233001|am,re
 ug23|La dernière rupture lancée par {A} : en face, par message ou en disparaissant ?|The last time {A} dumped someone: face to face, by text or by vanishing?|2133100|ex
 ug24|Les sous-vêtements de {A} ce soir : sexy, usés ou absents ?|{A}’s underwear tonight: sexy, knackered or missing?|5324001|ph
-ug25|Pour quelle somme {A} coucherait avec quelqu’un qui ne lui plaît pas du tout ?|How much would it take for {A} to sleep with someone they don’t fancy at all?|4443000|se,ar
 `;
 
 AFTER_RAW.x16_lie = `
@@ -58,7 +57,6 @@ uv07|Cite trois raisons de ne jamais sortir avec {A}.|Name three reasons never t
 uv08|Cite trois bonnes raisons de passer la nuit avec {A}.|Name three good reasons to spend the night with {A}.|4433012|se
 uv09|Cite trois endroits où tu as fait pipi, toilettes non comprises.|Name three places you’ve had a wee, toilets not included.|5024001|
 uv10|Cite trois endroits du corps où tu aimes qu’on te morde.|Name three places on your body where you like being bitten.|2433000|se
-uv11|Cite trois personnes d’ici que tu battrais à mains nues.|Name three people here you’d beat in a fist fight.|5042013|
 uv12|Cite trois mensonges qu’on dit juste après l’amour.|Name three lies people tell straight after sex.|4423000|se
 uv13|Cite trois achats à ne jamais poser ensemble sur le tapis de caisse.|Name three things you should never put on the checkout belt together.|5323001|
 uv14|Cite trois couples possibles dans cette pièce, officiels exclus.|Name three possible couples in this room, official ones don’t count.|4343013|am
@@ -117,20 +115,15 @@ uc15|{A~est accusé~est accusée~est accusé·e} d’avoir quitté un lit à 5 h
 `;
 
 AFTER_RAW.x16_deep = `
-ue01|De qui as-tu encore peur aujourd’hui ?|Who are you still afraid of today?|0013500|em
-ue02|À qui as-tu fait le plus de mal dans ta vie ?|Who have you hurt the most in your life?|0024500|em
 ue03|Aimes-tu encore quelqu’un que tu ne devrais plus aimer ?|Do you still love someone you shouldn’t?|0123500|am
-ue04|Qu’est-ce que tu n’as jamais pardonné à tes parents ?|What have you never forgiven your parents for?|0023500|fa
 ue05|Avec qui, à cette table, c’était mieux avant ?|Who at this table did you use to get on with better?|0044501|em
 ue06|As-tu déjà failli tout plaquer ? Qu’est-ce qui t’a fait rester ?|Have you ever nearly walked out on your whole life? What made you stay?|0012500|
 ue07|Quel « je t’aime » regrettes-tu ? Dit, ou jamais dit.|Which “I love you” do you regret? Said, or never said.|0123500|am
 ue08|As-tu déjà souffert de solitude en étant en couple ? Tu l’as dit à l’autre ?|Have you ever felt lonely in a relationship? Did you tell them?|0122500|am
-ue09|Quelle mort a le plus changé ta vie ?|Whose death changed your life the most?|0013500|em
 ue10|Veux-tu des enfants ? Et si l’autre disait l’inverse, tu partirais ?|Do you want children? If your partner said the opposite, would you leave?|0122500|am,fa
 ue11|Qu’est-ce qui te ferait quitter quelqu’un que tu aimes encore ?|What would make you leave someone you still love?|0122500|am
 ue12|Qu’est-ce que tu cherches dans le sexe, à part le plaisir ?|What are you looking for in sex, apart from pleasure?|0423500|se
 ue13|Quand {A} t’a fait de la peine sans s’en rendre compte ? {A} écoute sans se justifier.|When did {A} hurt you without realising? {A} listens and makes no excuses.|0034501|em
-ue14|Si tu mourais demain, qu’est-ce que tes proches découvriraient sur toi ?|If you died tomorrow, what would your family find out about you?|1133400|sc
 ue15|Ton couple, actuel ou dernier : amour, habitude ou peur de finir sans personne ?|Your relationship, current or last: love, habit or fear of ending up alone?|0143500|am
 `;
 
@@ -146,7 +139,6 @@ us08|Raconte une rencontre avec les parents de quelqu’un qui a tourné au dés
 us09|Raconte la fois où tu t’es fait mettre dehors : un bar, un boulot, un appart, un lit.|Tell us about the time you got kicked out: of a bar, a job, a flat, a bed.|4134001|
 us10|Raconte la fois où tu as couché avec un ami. Et comment vous avez fait après.|Tell us about the time you slept with a friend. And how you two coped afterwards.|2434200|se,am
 us11|Raconte ta rupture la plus sale. Qui a crié, qui a cassé quoi, qui a tout gardé.|Tell us about your ugliest break-up. Who shouted, who smashed what, who kept everything.|2144201|ex
-us12|Raconte une grosse frayeur de grossesse ou de dépistage, jusqu’au résultat.|Tell us about a proper pregnancy or STI scare, all the way to the result.|1334300|se
 us13|Raconte la fois où tu as balancé un verre, une gifle ou ses quatre vérités à quelqu’un.|Tell us about the time you gave someone a drink in the face, a slap or a few home truths.|3043002|
 us14|Raconte des vacances entre amis où plus personne ne se parlait au retour.|Tell us about a holiday with friends where nobody was speaking by the end.|4043101|
 us15|Raconte la fois où tu as lu, sur toi, un message que tu n’aurais jamais dû voir.|Tell us about the time you read a message about you that you were never meant to see.|1034300|sc

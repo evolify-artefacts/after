@@ -43,7 +43,7 @@ n105|Je n’ai jamais cherché un prénom sur la boîte aux lettres en partant d
 n106|Je n’ai jamais couché avec un ex « une dernière fois », plusieurs fois.|Never have I ever slept with an ex “one last time” on several occasions.|4523000|se,ex
 n107|Je n’ai jamais eu un fou rire en essayant de dire un truc cochon avec sérieux.|Never have I ever tried to talk dirty and got the giggles.|5404000|se
 n108|Je n’ai jamais gardé mes chaussettes en plein acte, par conviction.|Never have I ever kept my socks on during sex as a matter of principle.|5402000|se
-n109|Je n’ai jamais craqué pour l’ex d’un ami en gardant un silence de tombe.|Never have I ever fancied a friend’s ex and taken a sudden vow of silence.|3334000|am,ex,sc
+n109|Je n’ai jamais craqué pour l’ex d’un ami sans le dire à personne.|Never have I ever fancied a friend’s ex and taken a sudden vow of silence.|3334000|am,ex,sc
 n110|Je n’ai jamais envoyé « tu dors ? » en espérant tout sauf une conversation.|Never have I ever texted “you up?” with zero interest in a chat.|4423000|se,re
 n111|Je n’ai jamais caché un suçon sous une écharpe en pleine canicule.|Never have I ever worn a scarf in a heatwave to hide a love bite.|4304000|se,ph
 n112|Je n’ai jamais cassé un lit, puis accusé la qualité du sommier.|Never have I ever broken a bed and blamed the flat-pack instructions.|5503000|se
@@ -68,7 +68,6 @@ t101|Quelle humiliation te réveille encore à 3 h du matin, alors que tout le m
 t102|Quel mensonge à ton sujet ce groupe croit-il encore ? C’est le moment.|What lie about you does this group still believe? This is your amnesty.|3024000|sc
 t103|Quelle bonne nouvelle d’un ami t’a fait dire « trop bien pour toi » les dents serrées ?|Which friend’s good news had you saying “so happy for you” through gritted teeth?|3034100|em
 t104|Quelle vengeance minuscule, mais parfaitement préparée, ne regrettes-tu pas du tout ?|What tiny, meticulously planned act of revenge do you not regret one bit?|4033000|
-t105|Quel bruit de ton corps a déjà interrompu une réunion, un cours de yoga ou un enterrement ?|Which noise from your own body has interrupted a meeting, a yoga class or a funeral?|5005000|ph
 t106|Quelle méthode indigne as-tu utilisée pour savoir ce que devenait un ex ?|What undignified detective work have you done to find out how an ex is getting on?|4224000|ex,re
 t107|Quelle est la chose la plus mesquine que tu aies faite après un râteau ?|What’s the pettiest thing you’ve done after being turned down?|4234000|am
 t108|Qui a déjà porté la responsabilité de ton pet ? Les chiens comptent.|Who has taken the fall for one of your farts? Dogs count.|5014000|ph

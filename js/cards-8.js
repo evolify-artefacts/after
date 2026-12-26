@@ -7,11 +7,10 @@ w302|Utiliser la brosse à dents du coloc pendant une semaine##Savoir que le col
 w303|Voir combien de fois chaque personne t’a menti##Voir combien de fois chaque personne s’est plainte de toi|See how many times each person has lied to you##See how many times each person has moaned about you|2142200|sc
 w309|Passer après {A} dans la même eau de bain##Passer après {B} sur le même chewing-gum|Get in the bath after {A}, same water##Get on the chewing gum after {B}, same gum|5224000|
 w310|Un partenaire sans aucun humour##Un partenaire hilarant, toujours à tes dépens|A partner with no sense of humour##A hilarious partner, and you’re always the joke|2131200|am
-w312|Savoir qui viendra à ton enterrement##Savoir qui n’y viendra que pour le buffet|Know who’ll come to your funeral##Know who’ll only come for the sandwiches|4031200|em
 w313|Ton crush entend tout ce que tu fais aux toilettes##Ton crush y entre juste après toi|Your crush hears everything you do in the loo##Your crush goes in straight after you|5215000|am
 w315|Une heure dans la tête de ton ex##Une heure dans la tête de ton futur ex|One hour inside your ex’s head##One hour inside your future ex’s head|3231200|ex
 w316|Porter le même slip dix jours de suite##Porter celui d’un inconnu, lavé, paraît-il|Wear the same pants ten days running##Wear a stranger’s pants, washed, apparently|5124000|
-w317|Un partenaire qui te trompe une fois et avoue##Un partenaire qui te trompe une fois et emporte le secret|Your partner cheats once and confesses##Your partner cheats once and takes it to the grave|0251400|am,sc
+w317|Un partenaire qui te trompe une fois et avoue##Un partenaire qui te trompe une fois et emporte le secret|Your partner cheats once and confesses##Your partner cheats once and keeps it secret forever|0251400|am,sc
 w318|Des pets silencieux, mais verts##Des pets inodores, mais qui crient ton prénom|Silent farts that come out bright green##Odourless farts that shout your name|5014000|
 w319|Revivre la toute première soirée de ce groupe##Voir ce soir à quoi ressemblera la toute dernière|Relive this group’s very first night##See tonight what the very last one looks like|0210500|em
 w325|Gagner 2 000 € de moins que tous tes amis##Gagner 2 000 € de plus et payer chaque addition|Earn €2,000 less than all your friends##Earn €2,000 more and pay every single bill|2141001|ar

@@ -44,17 +44,14 @@ pt41|La personne qui pourrait tout plaquer demain sans prévenir personne ici.|W
 pt42|La personne qui pourrait disparaître avec la cagnotte du groupe.|Who could vanish with the group’s holiday fund.|5043002|ar
 pt43|La personne qui pourrait devenir célèbre pour une vidéo honteuse.|Who could go viral for something shameful.|5033002|re
 pt44|La personne qui pourrait voler quelque chose chez toi, et te le montrer un an après.|Who could steal something from your place and show it to you a year later.|5042002|
-pt45|La personne qui pourrait tuer quelqu’un et dormir comme un bébé.|Who could kill someone and sleep like a baby.|5042002|
 pt46|La personne qui a la pire réputation, et qui ne le sait pas.|Who has the worst reputation and doesn’t know it.|3055002|re
 pt47|La personne qui se croit la plus drôle, à tort.|Who wrongly thinks they’re the funniest.|4054002|
 pt48|La personne qui a le pire goût en amour. Preuves à l’appui.|Who has the worst taste in partners. Evidence welcome.|4144002|am
 pt49|La personne qui a déjà pleuré à cause de quelqu’un dans cette pièce.|Who has cried because of someone in this room.|1034302|em
 pt50|La personne qui cache quelque chose de gros en ce moment.|Who’s hiding something big right now.|2045102|sc
 pt51|La personne qui a le plus changé, et pas forcément en bien.|Who has changed the most, and not necessarily for the better.|2054202|
-pt52|La personne que tu appellerais pour cacher un corps.|Who you’d call to hide a body.|5032002|
 pt53|La personne qui t’a déjà menti en te regardant dans les yeux.|Who has lied to you while looking you straight in the eye.|2055102|sc
 pt54|La personne qui partirait en premier si le groupe explosait.|Who’d be first to go if this group fell apart.|2053202|
-pt55|La personne sans qui ce groupe n’existerait pas.|The person without whom this group wouldn’t exist.|2010302|
 pt56|La personne qui est la plus belle ce soir. Sans réfléchir.|Who looks best tonight. No thinking.|2132002|
 pt57|La personne qui a une chance de conclure ce soir.|Who has a chance of scoring tonight.|5333002|se
 pt59|La personne qui a déjà fait pipi dehors, entre deux voitures, cette année.|Who has peed outside between two cars this year.|5033002|

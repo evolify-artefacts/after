@@ -15,7 +15,6 @@ t213|Quelle phrase, blague ou opinion de {A} as-tu ressortie ailleurs comme si e
 t216|Quel est ton plus beau butin rapporté d’un hôtel ? Les savons ne comptent pas.|What’s the finest thing you’ve ever “brought home” from a hotel? Mini shampoos don’t count.|4022000|
 t217|Où as-tu fait disparaître une bouchée impossible à avaler chez quelqu’un : serviette, poche, plante, chien ?|Where did you hide the mouthful you couldn’t swallow at someone’s house: napkin, pocket, houseplant, dog?|5014000|
 t219|Combien de personnes ici as-tu cherchées sur Internet ? Un chiffre, puis ta meilleure trouvaille.|How many people here have you looked up online? Give a number, then your best find.|4123000|re,sc
-t220|À ton enterrement, qui ici pleure le plus fort, et qui demande déjà s’il y a un buffet ?|At your funeral, who here cries the loudest, and who’s already asking about the sandwiches?|5021100|
 t221|À qui dois-tu des excuses depuis des années ? Dis seulement la première phrase.|Who have you owed an apology to for years? Just give us the opening line.|0102400|em
 t222|Termine cette phrase en regardant {A} : « Je ne te l’ai jamais dit, mais la fois où tu… »|Finish this sentence while looking at {A}: “I never told you this, but that time you…”|2122300|em
 t223|Qui ici a déjà assisté à ta pire journée, et quel geste n’as-tu pas oublié ?|Who here has seen you on your worst day, and what did they do that you’ve never forgotten?|0101500|em

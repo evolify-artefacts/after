@@ -37,7 +37,6 @@ hd34|Sur un corps, où regardes-tu en croyant que personne ne le remarque ?|Wher
 hd35|Dans ton dernier couple, qui a eu moins envie en premier ? Et qui a fait semblant de ne rien voir ?|In your last relationship, who went off sex first? And who pretended not to notice?|1345302|se,am
 `;
 AFTER_RAW.x15_who = `
-hw01|Qui pourrait conclure à un enterrement ?|Who could pull at a funeral?|5443002|se
 hw02|Qui pourrait coucher avec quelqu’un d’ici avant la fin de l’année ? Et avec qui ?|Who could sleep with someone here before the year’s out? And with whom?|4454002|se
 hw03|Qui pourrait coucher avec un témoin à son propre mariage ?|Who could sleep with a member of the wedding party at their own wedding?|5444002|se,am
 hw04|Qui a sûrement déjà couché avec deux membres de la même famille ?|Who has definitely slept with two members of the same family?|5455002|se
@@ -52,7 +51,6 @@ hw12|Un seul lit pour {A} et {B}, toute la nuit. Qui se rapproche en premier ?|O
 hw13|Qui a sûrement déjà fait l’amour au travail ? Précisez sur quel meuble.|Who has definitely had sex at work? Name the piece of furniture.|5444002|se,tr
 hw14|Qui pourrait rencontrer ses beaux-parents à poil, un matin, dans leur cuisine ?|Who could meet their in-laws for the first time stark naked in their kitchen?|5434002|se,fa
 hw15|Qui pourrait reconnaître quelqu’un d’ici rien qu’à ses fesses ?|Who could identify someone in this room purely by their bum?|5444002|se,ph
-hw16|Qui pourrait pardonner une infidélité, puis en reparler à chaque Noël jusqu’à la mort ?|Who could forgive an affair, then bring it up every Christmas until they die?|5243002|am
 hw17|Qui pourrait faire durer les préliminaires jusqu’au lever du soleil ?|Who could make foreplay last until sunrise?|3432002|se
 hw18|Qui pourrait ghoster quelqu’un, puis tomber dessus à poil dans un sauna ?|Who could ghost someone, then bump into them naked in a sauna?|5334002|am
 hw19|Qui jouit sûrement dans un silence de bibliothèque ?|Who definitely climaxes in library silence?|5534002|se
@@ -81,7 +79,6 @@ hy14|Ta mère reçoit une notification à chacun de tes orgasmes##Tu en reçois 
 hy15|Crier le prénom de ton ex au lit##Entendre ton partenaire crier celui de {A}|Scream your ex’s name in bed##Hear your partner scream {A}’s|5445002|se
 hy16|Deux heures de préliminaires, puis rien##Zéro préliminaire, puis un feu d’artifice|Two hours of foreplay, then nothing##No foreplay at all, then fireworks|4523002|se
 hy17|Un corps parfait et plus aucune libido##Ton corps actuel et une libido incontrôlable|A perfect body and no sex drive##The body you’ve got and an uncontrollable one|4423002|se,ph
-hy18|Tous tes sextos lus à ton mariage##Tous tes sextos lus à ton enterrement|All your sexts read out at your wedding##All your sexts read out at your funeral|5444002|se,re
 hy19|Coucher avec quelqu’un d’ici, et tout le monde le sait##Ne rien faire, mais tout le monde est sûr que si|Sleep with someone here and everyone knows##Don’t, but everyone’s convinced you did|4454002|se,re
 hy20|Du sexe génial, mais seulement après une dispute##Aucune dispute, et du sexe tiède|Amazing sex, but only after a row##No rows, and lukewarm sex|3433002|se,am
 hy21|Un plan à trois avec ton partenaire et ton ex##Un plan à trois avec ton partenaire et son ex|A threesome with your partner and your ex##A threesome with your partner and their ex|4555002|se,ex
@@ -127,7 +124,6 @@ ho02|Simuler de temps en temps, c’est de la gentillesse.|Faking it now and the
 ho03|Le sexe du matin n’excite que la personne qui le propose.|Morning sex only excites the person suggesting it.|5433002|se
 ho04|Un plan à trois, c’est toujours une personne ravie, une jalouse et une qui a froid.|Every threesome has one happy person, one jealous person and one who’s cold.|5533002|se
 ho05|Un mauvais coup, ça se quitte, même quand on l’aime.|If the sex is bad, you leave, even if you love them.|2353102|se,am
-ho06|La fidélité à vie a été inventée pour des gens qui mouraient à 40 ans.|Lifelong fidelity was invented for people who died at 40.|4252102|am
 ho07|Embrasser quelqu’un d’autre en soirée, ce n’est pas tromper.|Kissing someone else on a night out isn’t cheating.|2254002|am
 ho08|Recoucher avec un ex n’ajoute personne au compteur, donc ça ne compte pas.|Sleeping with an ex doesn’t change your number, so it doesn’t count.|5432002|se,ex
 ho09|Attendre le troisième date pour coucher, c’est du théâtre.|Waiting until the third date to have sex is pure theatre.|3432002|se

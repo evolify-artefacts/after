@@ -18,7 +18,6 @@ l02|Thème : ton adolescence. Plus c’est gênant, plus c’est crédible.|Them
 l06|Thème : tes premières fois ratées, version tout public.|Theme: first times that went wrong, family-friendly edition.|4003000|
 l07|Thème : ta vie amoureuse, sans donner de nom.|Theme: your love life, no names allowed.|3213000|am
 l08|Thème : les bêtises jamais avouées à ta famille.|Theme: things your family never found out.|3013000|fa,sc
-l09|Thème : ce que tu as déjà mangé, volontairement ou non.|Theme: things you’ve eaten, on purpose or not.|4002000|
 l13|Thème : trois choses que ce groupe ignore de toi, plus une que tu inventes.|Theme: three things this group doesn’t know about you, plus one you made up.|1012200|sc
 l15|Thème : des choses faites avec quelqu’un qui est ici ce soir.|Theme: things you’ve done with someone who’s here tonight.|3012000|
 `;
@@ -50,11 +49,8 @@ r13|À l’aveugle : du moins au plus grand red flag|Blind: from smallest to big
 
 AFTER_RAW.story = `
 s04|Raconte un date où tu savais que c’était fini avant même de commander.|Tell us about a date you knew was over before you’d even ordered.|4203000|am
-s09|Raconte le moment où tu as compris que le problème, c’était toi.|Tell us about the moment you realised you were the problem.|2013300|
 s15|Raconte un moment où tu as ri alors que c’était strictement interdit.|Tell us about a time you laughed when it was absolutely forbidden.|4003000|
-s19|Raconte une rumeur qui a circulé sur toi, vraie ou fausse.|Tell us about a rumour that went around about you, true or not.|3023000|sc
 s20|Raconte la fois où tu as failli te faire prendre.|Tell us about the time you almost got caught.|3013000|sc
-s25|Raconte un souvenir avec {A} que les autres ne connaissent pas.|Share a memory with {A} that the others don’t know about.|2011200|
 `;
 
 AFTER_RAW.dark = `
@@ -71,36 +67,24 @@ AFTER_RAW.court = `
 `;
 
 AFTER_RAW.deep = `
-e05|Quelle qualité admires-tu chez {A}, sans jamais le lui avoir dit ?|What do you admire in {A} that you’ve never told them?|0000300|
 `;
 
 /* ——— Modes bonus ——— */
 AFTER_RAW.hot = `
-h07|Un bon ami doit te dire quand ton partenaire ne te va pas.|A good friend should tell you when your partner is wrong for you.|0131200|am
 h11|Rester ami avec un ex, c’est rarement juste de l’amitié.|Staying friends with an ex is rarely just friendship.|1230000|ex
 `;
 
 AFTER_RAW.yesno = `
-y02|Es-tu plus drôle que {A} ?|Are you funnier than {A}?|4030001|
-y05|Répondrais-tu à ton ex s’il t’écrivait maintenant ?|Would you reply if your ex texted right now?|1223000|ex
-y07|As-tu déjà eu honte d’un ami en public ?|Have you ever been embarrassed by a friend in public?|2032000|
 y08|Prêterais-tu {AMOUNT} à {A} sans poser de question ?|Would you lend {A} {AMOUNT}, no questions asked?|2020000|ar
-y10|Gardes-tu un secret qui concerne quelqu’un ici ?|Are you keeping a secret about someone here?|0033000|sc
-y14|As-tu un crush en ce moment ?|Do you have a crush right now?|1312000|am
 y16|As-tu déjà dit « je t’aime » sans en avoir la certitude ?|Have you ever said “I love you” without being sure?|0312300|am
 `;
 
 AFTER_RAW.guess = `
 g02|Qu’est-ce qui agace {A} en moins de trois secondes ?|What annoys {A} in under three seconds?|3021001|
-g06|Quel est le mot ou l’expression que {A} répète sans s’en rendre compte ?|Which word or phrase does {A} overuse without noticing?|3021001|
 `;
 
 /* Bouteille : prompts propres au mode. extra = variante */
 AFTER_RAW.bottle = `
-b01|Fais à {B} un compliment que personne ne lui a jamais fait.|Give {B} a compliment nobody has ever given them.|0000300||compliment
-b04|Raconte le moment où tu as compris que {B} comptait dans ce groupe.|Tell us when you realised {B} mattered to this group.|0000300||compliment
-b07|Pose à {B} une question que tu n’as jamais osé poser.|Ask {B} something you’ve never dared to ask.|1121100||cross
-b12|Échangez votre pire habitude. Le groupe choisit la plus grave.|Trade your worst habits. The group picks the worse one.|3012000||cross
 b14|Invite {B} à un date imaginaire. Une phrase, pas deux.|Ask {B} out on an imaginary date. One sentence, not two.|3410010|am|flirt
 b16|Trouve la phrase d’approche la plus élégante possible pour {B}.|Come up with the most elegant chat-up line possible for {B}.|3410010|am|flirt
 b18|Drague {B} avec le vocabulaire d’un assureur.|Flirt with {B} using only insurance vocabulary.|5410020|am|flirt

@@ -111,13 +111,10 @@ AFTER_RAW.x19_truth = `
 wk141|Quelle réunion pourrait disparaître demain sans que personne ne pleure ?|Which meeting could vanish tomorrow without anyone crying?|4031000|wk
 wk142|Quelle est ta plus grosse bourde professionnelle, et qui a réparé ?|What’s your biggest work blunder, and who fixed it?|4023100|wk
 wk143|Qu’est-ce que {A} fait mieux que toi au travail ? Honnêtement.|What does {A} do better than you at work? Honestly.|1022300|wk
-wk144|Quel métier exercerais-tu si l’argent ne comptait pas ?|What would you do if money didn’t matter?|1000300|wk
 wk145|Quelle a été ta première impression de {A} en arrivant ici ?|What was your first impression of {A} when you started here?|3022100|wk
-wk146|Quel est le pire entretien d’embauche de ta vie ?|What’s the worst job interview of your life?|5023000|wk
 wk147|Que fais-tu vraiment quand ton statut dit « occupé » ?|What are you really doing when your status says “busy”?|5022000|wk
 wk148|Quelle phrase de bureau voudrais-tu ne plus jamais entendre ?|Which office phrase do you never want to hear again?|5020000|wk
 wk149|Quel boulot de jeunesse t’a appris le plus de choses sur les gens ?|Which job in your youth taught you the most about people?|2001300|wk
-wk150|Qu’est-ce que les gens d’ici ignorent complètement de toi ?|What do people here have no idea about you?|2012200|wk
 wk151|Si tu dirigeais cette boîte lundi, quelle serait ta première décision ?|If you ran this company on Monday, what would you do first?|4031100|wk
 wk152|Quand as-tu eu le plus honte devant un client ?|When were you most embarrassed in front of a client?|5023000|wk
 `;
