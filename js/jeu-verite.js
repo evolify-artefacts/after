@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Action ou Vérité ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Le Goulot ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.truth = `
 t24|Qu’as-tu cassé, perdu ou renversé chez quelqu’un sans jamais l’avouer ?|What have you broken, lost or spilled at someone’s place without ever owning up?|3004000|sc

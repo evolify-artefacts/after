@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « La pièce ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Face cachée ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.coin = `
 c11|Qui ferait le pire colocataire ?|Who’d be the worst flatmate?|3032000|

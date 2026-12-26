@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Je n’ai jamais ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Casier vierge ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.never = `
 n18|Je n’ai jamais pleuré dans les toilettes d’une soirée.|Never have I ever cried in the loo at a party.|1003200|em

@@ -4,6 +4,24 @@
 
 Le party game qui réunit onze jeux de soirée et plus de 1 800 cartes, en français et en anglais. Un seul téléphone qui tourne, ou chacun le sien avec un QR code. Pour adultes.
 
+## Les onze jeux
+
+| Jeu | Comment on joue |
+| --- | --- |
+| **Coupable idéal** | À 3, tout le monde pointe quelqu'un. La personne la plus pointée s'explique. |
+| **Le Goulot** | La bouteille désigne quelqu'un : action ou vérité ? |
+| **Casier vierge** | « Je n'ai jamais… » Doigt levé si tu l'as fait. |
+| **Zizanie** | Tout le monde vote, le plus petit camp se défend. |
+| **Face cachée** | Une question secrète, un prénom, et une pièce décide si on révèle la question. |
+| **Prise de bec** | Deux joueurs, 20 secondes chacun, la table vote. |
+| **Le Corbeau** | Chacun écrit en secret, on vote, on devine qui a écrit quoi. |
+| **Sauve qui peut** | On fait ce que dit la carte. Qui rate prend un gage. |
+| **Faux jeton** | Une personne n'a pas le même mot. Il faut la démasquer. |
+| **Dossier sensible** | Une histoire vraie, puis les questions des autres. |
+| **Sous la couette** | Les questions intimes. Passer est toujours gratuit. |
+
+**La Totale** mélange les onze.
+
 ## L'ouvrir
 
 **https://evolify-artefacts.github.io/after/**
@@ -44,7 +62,7 @@ Pour jouer, aucun compte GitHub. Pour ta version, soit **Code > Download ZIP** (
 
 ## Les images
 
-<img src="images/ecran-1.png" width="180" alt="L’accueil et ses onze jeux"> <img src="images/ecran-2.png" width="180" alt="Choisis ton camp"> <img src="images/ecran-3.png" width="180" alt="Je n’ai jamais">
+<img src="images/ecran-1.png" width="180" alt="L’accueil et ses onze jeux"> <img src="images/ecran-2.png" width="180" alt="Zizanie"> <img src="images/ecran-3.png" width="180" alt="Casier vierge">
 
 Dans `images/` : la couverture carrée (1080 × 1080), les captures d'écran et les trois tailles du widget. `thumb.png` est l'aperçu du lien (1200 × 630).
 

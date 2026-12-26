@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Le grand bazar ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Sauve qui peut ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.bazar = `
 ud01|{A} et {B} : fixez-vous pendant que la table lance les pires cochonneries. Qui sourit prend un gage.|{A} and {B}: stare at each other while the table shouts the filthiest things it can. First to smile takes a forfeit.|5323024|

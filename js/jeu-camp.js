@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Choisis ton camp ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Zizanie ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.wyr = `
 w05|Un ex qui écrit un livre sur votre relation##Un ami qui réalise un documentaire sur tes soirées|An ex writes a book about your relationship##A friend makes a documentary about your nights out|4114000|ex

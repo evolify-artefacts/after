@@ -43,14 +43,14 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Choisis ton camp"
+      "label": "Zizanie"
     },
     {
       "src": "images/ecran-3.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Je n’ai jamais"
+      "label": "Casier vierge"
     },
     {
       "src": "thumb.png",

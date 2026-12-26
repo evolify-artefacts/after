@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « On se désigne ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Coupable idéal ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.point = `
 gp01|Parmi les mecs, celui qui adore être la petite cuillère, et qui ne l’a jamais dit.|Out of the men, the one who loves being the little spoon and has never admitted it.|5233102|am,sc,gm

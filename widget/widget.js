@@ -444,18 +444,18 @@ function places(frame, d) {
 const PLAY = "https://evolify-artefacts.github.io/after/#g-";
 // Chaque jeu : son nom sur la carte, puis ses questions. 64 caractères au plus.
 const GAMES = {
-  point: ["On se désigne", "Qui ment le mieux à cette table ?", "Qui est la personne la plus radine ? Pas « économe ». Radine.", "Qui a déjà eu un crush ici ?", "Qui a le pire goût en amour ?", "Qui appellerais-tu pour cacher un corps ?", "Qui divorcera deux fois ?", "Qui se croit drôle, à tort ?", "Qui dénoncerait tout le groupe pour un sandwich ?"],
-  tod: ["Action ou Vérité", "Vérité : que dis-tu de ton voisin en son absence ?", "Action : montre la 7e photo de ta galerie.", "Vérité : quel est ton mensonge en cours ?", "Action : lis ton dernier message à voix haute.", "Vérité : qui ici te manquerait le moins ?", "Action : note les tenues. Interdit de mettre 7."],
-  never: ["Je n’ai jamais", "Je n’ai jamais eu envie de quelqu’un ici.", "Je n’ai jamais fait pipi chez quelqu’un, sous la douche.", "Je n’ai jamais menti à ce groupe sur ma soirée.", "Je n’ai jamais eu deux dates le même soir.", "Je n’ai jamais retourné mon slip pour gagner un jour.", "Je n’ai jamais fouillé un téléphone en cachette."],
-  wyr: ["Choisis ton camp", "Embrasser ton ex, ou celui d’un ami ?", "Savoir qui parle dans ton dos, ou ce qui se dit ?", "Tes sextos lus à ton mariage, ou à ton enterrement ?", "Red ou green flag : avoir encore les clés de son ex ?", "D’accord ou pas : embrasser en soirée, ce n’est pas tromper ?", "Oui ou non : répondrais-tu à ton ex, là, maintenant ?"],
-  coin: ["La pièce", "Pile : on révèle la question.", "Face : la question reste secrète."],
-  clash: ["Le ring", "Qui de vous deux est le pire coloc ? 20 secondes chacun.", "Qui ment le plus en amour ? 20 secondes chacun.", "Un seul nom reste sur le bail. 20 secondes chacun.", "Accusation : avoir quitté un lit à 5 h, sans un mot."],
-  fill: ["Écrit en secret", "J’ai su que la soirée était foutue quand…", "La pire chose à crier dans un avion : …", "Le slogan honnête d’un site de rencontre : …", "Mon psy a démissionné quand je lui ai dit que…", "Ce soir, notre groupe finira…"],
-  bazar: ["Le grand bazar", "Le dernier à toucher son nez prend un gage.", "Le premier qui rit prend un gage.", "Donnez l’heure sans regarder. Le plus loin prend un gage.", "Le moins de batterie prend un gage.", "5 secondes : cite trois mensonges qu’on dit au lit."],
-  impostor: ["L’imposteur", "Un mot chacun. Une personne n’a pas le même.", "Deux tours d’indices, puis démasquez l’imposteur.", "Qui bluffe le mieux à cette table ?"],
-  story: ["Les dossiers", "Raconte ta rupture la plus sale.", "Raconte la fois où le problème, c’était toi.", "Raconte ton pire date.", "Raconte une soirée jurée secrète."],
+  point: ["Coupable idéal", "Qui ment le mieux à cette table ?", "Qui est la personne la plus radine ? Pas « économe ». Radine.", "Qui a déjà eu un crush ici ?", "Qui a le pire goût en amour ?", "Qui appellerais-tu pour cacher un corps ?", "Qui divorcera deux fois ?", "Qui se croit drôle, à tort ?", "Qui dénoncerait tout le groupe pour un sandwich ?"],
+  tod: ["Le Goulot", "Vérité : que dis-tu de ton voisin en son absence ?", "Action : montre la 7e photo de ta galerie.", "Vérité : quel est ton mensonge en cours ?", "Action : lis ton dernier message à voix haute.", "Vérité : qui ici te manquerait le moins ?", "Action : note les tenues. Interdit de mettre 7."],
+  never: ["Casier vierge", "Je n’ai jamais eu envie de quelqu’un ici.", "Je n’ai jamais fait pipi chez quelqu’un, sous la douche.", "Je n’ai jamais menti à ce groupe sur ma soirée.", "Je n’ai jamais eu deux dates le même soir.", "Je n’ai jamais retourné mon slip pour gagner un jour.", "Je n’ai jamais fouillé un téléphone en cachette."],
+  wyr: ["Zizanie", "Embrasser ton ex, ou celui d’un ami ?", "Savoir qui parle dans ton dos, ou ce qui se dit ?", "Tes sextos lus à ton mariage, ou à ton enterrement ?", "Red ou green flag : avoir encore les clés de son ex ?", "D’accord ou pas : embrasser en soirée, ce n’est pas tromper ?", "Oui ou non : répondrais-tu à ton ex, là, maintenant ?"],
+  coin: ["Face cachée", "Pile : on révèle la question.", "Face : la question reste secrète."],
+  clash: ["Prise de bec", "Qui de vous deux est le pire coloc ? 20 secondes chacun.", "Qui ment le plus en amour ? 20 secondes chacun.", "Un seul nom reste sur le bail. 20 secondes chacun.", "Accusation : avoir quitté un lit à 5 h, sans un mot."],
+  fill: ["Le Corbeau", "J’ai su que la soirée était foutue quand…", "La pire chose à crier dans un avion : …", "Le slogan honnête d’un site de rencontre : …", "Mon psy a démissionné quand je lui ai dit que…", "Ce soir, notre groupe finira…"],
+  bazar: ["Sauve qui peut", "Le dernier à toucher son nez prend un gage.", "Le premier qui rit prend un gage.", "Donnez l’heure sans regarder. Le plus loin prend un gage.", "Le moins de batterie prend un gage.", "5 secondes : cite trois mensonges qu’on dit au lit."],
+  impostor: ["Faux jeton", "Un mot chacun. Une personne n’a pas le même.", "Deux tours d’indices, puis démasquez le faux jeton.", "Qui bluffe le mieux à cette table ?"],
+  story: ["Dossier sensible", "Raconte ta rupture la plus sale.", "Raconte la fois où le problème, c’était toi.", "Raconte ton pire date.", "Raconte une soirée jurée secrète."],
   dark: ["Sous la couette", "Lumière allumée ou éteinte ? Et la vraie raison ?", "Le meilleur souvenir : c’était où ?", "Dominer, te laisser faire, ou négocier d’abord ?", "Ton fantasme, en trois mots maximum."],
-  chaos: ["Tous les jeux", "Onze jeux, une seule pile. Tirez.", "La personne à ta gauche choisit le prochain jeu.", "Interdit de dire un prénom pendant sept cartes."],
+  chaos: ["La Totale", "Onze jeux, une seule pile. Tirez.", "La personne à ta gauche choisit le prochain jeu.", "Interdit de dire un prénom pendant sept cartes."],
 };
 const KEYS = Object.keys(GAMES);
 const gameOf = s => (GAMES[s.game] ? s.game : "point");

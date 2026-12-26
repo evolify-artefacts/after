@@ -8,18 +8,18 @@
      à condition que toutes leurs cartes se jouent exactement de la même façon.
      cast : solo = une personne · pair = deux joueurs · group = toute la table (un paquet peut avoir le sien, voir DECKS) */
   const MODES = {
-    point: { k: 'pointe', col: '#FF926B', min: 3, cast: 'group', decks: ['point', 'who'], w: 1.8, name: ['On se désigne', 'Point the finger'], desc: ['3, 2, 1, tout le monde pointe quelqu’un.', '3, 2, 1, everyone points at someone.'] },
-    tod: { k: 'verite', col: '#FF91B6', min: 2, cast: 'solo', decks: ['truth', 'action', 'bottle'], w: 1.6, name: ['Action ou Vérité', 'Truth or Dare'], desc: ['La bouteille tourne, elle désigne, tu choisis.', 'The bottle spins, it picks, you choose.'] },
-    never: { k: 'jamais', col: '#8BE1C5', min: 2, cast: 'group', decks: ['never'], w: 1.3, name: ['Je n’ai jamais', 'Never have I ever'], desc: ['Doigt levé si tu l’as fait.', 'Hand up if you have.'] },
-    wyr: { k: 'camp', col: '#758BFF', min: 2, cast: 'group', decks: ['wyr', 'yesno', 'flag', 'hot', 'price'], w: 1.7, name: ['Choisis ton camp', 'Pick a side'], desc: ['Tout le monde vote. Le petit camp se défend.', 'Everyone votes. The smaller side defends itself.'] },
-    coin: { k: 'piece', col: '#FFD568', min: 3, cast: 'solo', all: 1, decks: ['coin'], w: 1.2, name: ['La pièce', 'The coin'], desc: ['Question secrète, un prénom, pile ou face.', 'Secret question, one name, heads or tails.'] },
-    clash: { k: 'ring', col: '#FF926B', min: 3, cast: 'pair', decks: ['clash', 'duel', 'court'], w: 1.4, name: ['Le ring', 'The ring'], desc: ['20 secondes chacun, la table tranche.', '20 seconds each, the table decides.'] },
-    fill: { k: 'plume', col: '#BEA1FF', min: 3, cast: 'group', decks: ['fill', 'judge', 'anon', 'guess'], w: 1.4, name: ['Écrit en secret', 'Written in secret'], desc: ['Tout le monde écrit, on vote, on démasque.', 'Everyone writes, we vote, then we unmask.'] },
-    bazar: { k: 'bazar', col: '#D5F875', min: 3, cast: 'group', decks: ['bazar', 'move', 'five'], w: 1.6, name: ['Le grand bazar', 'Total mayhem'], desc: ['On fait ce que dit la carte. Qui rate prend un gage.', 'Do what the card says. Fail and take a forfeit.'] },
-    impostor: { k: 'bluff', col: '#8BE1C5', min: 3, cast: 'group', decks: [], w: .7, name: ['L’imposteur', 'The impostor'], desc: ['Une personne n’a pas le même mot.', 'One of you has a different word.'] },
-    story: { k: 'dossiers', col: '#FF926B', min: 2, cast: 'solo', decks: ['story', 'deep'], w: 1, name: ['Les dossiers', 'The files'], desc: ['Des histoires vraies, malheureusement.', 'True stories, unfortunately.'] },
-    dark: { k: 'couette', col: '#FF91B6', min: 2, cast: 'solo', decks: ['dark'], w: 1, name: ['Sous la couette', 'Under the covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
-    chaos: { k: 'chaos', col: '#D5F875', min: 2, cast: 'group', decks: [], w: 0, name: ['Chaos Mix', 'Chaos Mix'], desc: ['Tous les jeux, et plus d’événements.', 'Every game, plus more events.'] }
+    point: { k: 'pointe', col: '#FF926B', min: 3, cast: 'group', decks: ['point', 'who'], w: 1.8, name: ['Coupable idéal', 'Prime Suspect'], desc: ['3, 2, 1, tout le monde pointe quelqu’un.', '3, 2, 1, everyone points at someone.'] },
+    tod: { k: 'verite', col: '#FF91B6', min: 2, cast: 'solo', decks: ['truth', 'action', 'bottle'], w: 1.6, name: ['Le Goulot', 'Bottleneck'], desc: ['La bouteille te désigne : action ou vérité ?', 'The bottle picks you: truth or dare?'] },
+    never: { k: 'jamais', col: '#8BE1C5', min: 2, cast: 'group', decks: ['never'], w: 1.3, name: ['Casier vierge', 'Clean Record'], desc: ['« Je n’ai jamais… » Doigt levé si tu l’as fait.', '“Never have I ever…” Hand up if you have.'] },
+    wyr: { k: 'camp', col: '#758BFF', min: 2, cast: 'group', decks: ['wyr', 'yesno', 'flag', 'hot', 'price'], w: 1.7, name: ['Zizanie', 'House Divided'], desc: ['Tout le monde vote. Le petit camp se défend.', 'Everyone votes. The smaller side defends itself.'] },
+    coin: { k: 'piece', col: '#FFD568', min: 3, cast: 'solo', all: 1, decks: ['coin'], w: 1.2, name: ['Face cachée', 'Flip Side'], desc: ['Question secrète, un prénom, pile ou face.', 'Secret question, one name, heads or tails.'] },
+    clash: { k: 'ring', col: '#FF926B', min: 3, cast: 'pair', decks: ['clash', 'duel', 'court'], w: 1.4, name: ['Prise de bec', 'Beef'], desc: ['20 secondes chacun, la table tranche.', '20 seconds each, the table decides.'] },
+    fill: { k: 'plume', col: '#BEA1FF', min: 3, cast: 'group', decks: ['fill', 'judge', 'anon', 'guess'], w: 1.4, name: ['Le Corbeau', 'Poison Pen'], desc: ['Tout le monde écrit, on vote, on démasque.', 'Everyone writes, we vote, then we unmask.'] },
+    bazar: { k: 'bazar', col: '#D5F875', min: 3, cast: 'group', decks: ['bazar', 'move', 'five'], w: 1.6, name: ['Sauve qui peut', 'Pure Panic'], desc: ['On fait ce que dit la carte. Qui rate prend un gage.', 'Do what the card says. Fail and take a forfeit.'] },
+    impostor: { k: 'bluff', col: '#8BE1C5', min: 3, cast: 'group', decks: [], w: .7, name: ['Faux jeton', 'Fake Friend'], desc: ['Une personne n’a pas le même mot.', 'One of you has a different word.'] },
+    story: { k: 'dossiers', col: '#FF926B', min: 2, cast: 'solo', decks: ['story', 'deep'], w: 1, name: ['Dossier sensible', 'Sensitive Files'], desc: ['Des histoires vraies, malheureusement.', 'True stories, unfortunately.'] },
+    dark: { k: 'couette', col: '#FF91B6', min: 2, cast: 'solo', decks: ['dark'], w: 1, name: ['Sous la couette', 'Under the Covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
+    chaos: { k: 'chaos', col: '#D5F875', min: 2, cast: 'group', decks: [], w: 0, name: ['La Totale', 'The Works'], desc: ['Tous les jeux, et plus d’événements.', 'Every game, plus more events.'] }
   };
   const DECK_MODE = {}; for (const m in MODES) MODES[m].decks.forEach(d => { DECK_MODE[d] = m; });
   /* la liste montrée aux joueurs, dans l'ordre */
@@ -39,26 +39,26 @@
     truth: { inst: ['Réponds à voix haute.', 'Answer out loud.'], dur: 60, act: 'answer', nom: ['Vérité', 'Truth'] },
     action: { inst: ['Fais-le maintenant, devant tout le monde.', 'Do it now, in front of everyone.'], dur: 60, act: 'perform', nom: ['Action', 'Dare'] },
     bottle: { cast: 'pair', inst: ['Fais-le maintenant, devant tout le monde.', 'Do it now, in front of everyone.'], dur: 60, act: 'perform' },
-    never: { inst: ['Doigt levé si tu l’as déjà fait.', 'Hand up if you have.'], dur: 40, act: 'never', nom: ['Je n’ai jamais', 'Never have I ever'] },
+    never: { inst: ['Doigt levé si tu l’as déjà fait.', 'Hand up if you have.'], dur: 40, act: 'never', nom: ['Casier vierge', 'Clean Record'] },
     wyr: { inst: VOTE1, dur: 60, act: 'ab', nom: ['Dilemme', 'Dilemma'] },
     yesno: { inst: VOTE1, dur: 40, act: 'yesno', nom: ['Oui ou non', 'Yes or no'] },
     flag: { inst: VOTE1, dur: 50, act: 'flag', nom: ['Red flag', 'Red flag'] },
     hot: { inst: VOTE1, dur: 50, act: 'agree', nom: ['D’accord ou pas', 'Agree or not'] },
     price: { inst: VOTE1, dur: 50, act: 'price', nom: ['Pour combien', 'How much'] },
-    coin: { inst: ['Réponds par le prénom de quelqu’un, à voix haute.', 'Answer with someone’s name, out loud.'], dur: 75, act: 'coin', nom: ['La pièce', 'The coin'] },
-    clash: { inst: RING, dur: 90, act: 'clash', nom: ['Le ring', 'The ring'] },
+    coin: { inst: ['Réponds par le prénom de quelqu’un, à voix haute.', 'Answer with someone’s name, out loud.'], dur: 75, act: 'coin', nom: ['Face cachée', 'Flip Side'] },
+    clash: { inst: RING, dur: 90, act: 'clash', nom: ['Prise de bec', 'Beef'] },
     duel: { inst: RING, dur: 90, act: 'clash' },
     court: { inst: RING, dur: 90, act: 'clash' },
     fill: { inst: ECRIT, dur: 150, act: 'fill', nom: ['Phrase à finir', 'Finish the line'] },
     judge: { inst: ECRIT, dur: 150, act: 'fill' },
     anon: { inst: ECRIT, dur: 150, act: 'fill', nom: ['Confession', 'Confession'] },
     guess: { inst: ECRIT, dur: 150, act: 'fill' },
-    bazar: { inst: ['On fait tout de suite ce que dit la carte.', 'Do what the card says, right away.'], dur: 45, act: 'gage', nom: ['Le grand bazar', 'Total mayhem'] },
+    bazar: { inst: ['On fait tout de suite ce que dit la carte.', 'Do what the card says, right away.'], dur: 45, act: 'gage', nom: ['Sauve qui peut', 'Pure Panic'] },
     move: { inst: ['Tout le monde bouge en même temps.', 'Everybody moves at once.'], dur: 45, act: 'gage' },
     five: { cast: 'solo', w: .6, inst: ['Trois réponses avant la fin du chrono.', 'Three answers before time runs out.'], dur: 20, act: 'timer', nom: ['5 secondes', '5 seconds'] },
-    story: { inst: ['Prends ton temps, les détails comptent.', 'Take your time, details matter.'], dur: 120, act: 'answer', nom: ['Les dossiers', 'The files'] },
+    story: { inst: ['Prends ton temps, les détails comptent.', 'Take your time, details matter.'], dur: 120, act: 'answer', nom: ['Dossier sensible', 'Sensitive Files'] },
     deep: { inst: ['Prends ton temps, les détails comptent.', 'Take your time, details matter.'], dur: 120, act: 'answer' },
-    dark: { inst: ['Réponds seulement si tu en as envie.', 'Only answer if you feel like it.'], dur: 75, act: 'answer', nom: ['Sous la couette', 'Under the covers'] }
+    dark: { inst: ['Réponds seulement si tu en as envie.', 'Only answer if you feel like it.'], dur: 75, act: 'answer', nom: ['Sous la couette', 'Under the Covers'] }
   };
   const FOLLOW = window.AFTER_FOLLOW || {}; /* suites.js */
 

@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Écrit en secret ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Le Corbeau ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.fill = `
 fi04|Le Club Med a viré {A} parce que…|{A} got banned from the holiday resort because…|5021000|

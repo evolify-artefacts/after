@@ -67,11 +67,11 @@
     impostor: M('pass', [
       ['Le téléphone passe : chacun lit son mot en secret. Une personne n’a pas le même, et elle ne le sait pas.', 'Pass the phone: everyone reads their word in secret. One player’s is different, and they don’t know it.'],
       ['Chacun donne un indice, en un mot, sans dire le sien. Faites deux tours.', 'Everyone gives a one-word clue, without saying their word. Go round twice.'],
-      ['Votez. Démasqué, l’imposteur peut encore gagner en devinant votre mot.', 'Vote. If caught, the impostor can still win by guessing your word.']
+      ['Votez. Démasqué, le faux jeton peut encore gagner en devinant votre mot.', 'Vote. If caught, the fake friend can still win by guessing your word.']
     ], [
       ['Lis ton mot en secret. Une personne n’a pas le même, et elle ne le sait pas.', 'Read your word in secret. One player’s is different, and they don’t know it.'],
       ['Chacun donne un indice à voix haute, en un mot, sans dire le sien. Faites deux tours.', 'Everyone gives a one-word clue out loud, without saying their word. Go round twice.'],
-      ['Votez. Démasqué, l’imposteur peut encore gagner en devinant votre mot.', 'Vote. If caught, the impostor can still win by guessing your word.']
+      ['Votez. Démasqué, le faux jeton peut encore gagner en devinant votre mot.', 'Vote. If caught, the fake friend can still win by guessing your word.']
     ]),
     story: M('give', [
       ['La personne désignée lit la carte à voix haute.', 'The chosen player reads the card out loud.'],

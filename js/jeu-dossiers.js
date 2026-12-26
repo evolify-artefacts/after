@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Les dossiers ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Dossier sensible ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.story = `
 s04|Raconte un date où tu savais que c’était fini avant même de commander.|Tell us about a date you knew was over before you’d even ordered.|4203000|am

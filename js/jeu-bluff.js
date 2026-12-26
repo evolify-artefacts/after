@@ -1,4 +1,4 @@
-/* AFTER. — paires de mots du jeu « L’imposteur » : deux mots proches, jamais des synonymes */
+/* AFTER. — paires de mots du jeu « Faux jeton » : deux mots proches, jamais des synonymes */
 window.AFTER_WORDS = [
   {"id":"i001","fr":["Café","Thé"],"en":["Coffee","Tea"]},
   {"id":"i002","fr":["Pizza","Quiche"],"en":["Pizza","Quiche"]},

@@ -1,4 +1,4 @@
-/* AFTER. — cartes du jeu « Le ring ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
+/* AFTER. — cartes du jeu « Prise de bec ». Une ligne : id|français|anglais|7 intensités (humour, spicy, physique, gêne, dossiers, action, chaos)|sujets|variante */
 (function (R) {
 R.clash = `
 cl01|{A} défend les gens qui lisent les messages de leur partenaire. {B} hurle au scandale.|{A} defends reading your partner’s texts. {B} is already on the phone to a lawyer.|3151023|am,re
