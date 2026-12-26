@@ -1,51 +1,96 @@
-/* AFTER. — règles en trois étapes. one : un seul téléphone · many : chacun le sien (si différent) · pos : où est le téléphone */
+/* AFTER. — une règle par jeu, en trois étapes, et une seule. Elle est montrée la première fois, puis derrière le « ? ».
+   one : un seul téléphone · many : chacun le sien (si différent) · pos : où est le téléphone au début.
+   Aucune étape ne dit « parfois » : si une carte ne suit pas ces trois étapes, elle n'est pas dans le bon jeu. */
 (function () {
   const M = (pos, one, many) => ({ pos, one, many: many || one });
   window.AFTER_RULES = {
-    tod: M('give', [['La personne désignée prend le téléphone.', 'The chosen player takes the phone.'], ['Elle choisit Action, Vérité ou Surprise.', 'They pick Truth, Dare or Surprise.'], ['Elle lit à voix haute, puis répond ou joue la scène.', 'They read it out, then answer or perform.']], [['Le choix s’affiche chez la personne désignée.', 'The choice appears on the chosen player’s phone.'], ['Tout le monde voit ensuite la carte.', 'Then everyone sees the card.'], ['Elle répond ou joue la scène devant vous.', 'They answer or perform in front of you.']]),
-    coin: M('secret', [['Une seule personne lit la question, en secret.', 'One player reads the question in secret.'], ['Elle répond à voix haute par un prénom de la table.', 'They answer out loud with someone’s name.'], ['La personne citée lance la pièce. Pile : on révèle la question. Face : elle reste secrète.', 'Whoever was named flips the coin. Tails: the question is revealed. Heads: it stays secret.']]),
-    bottle: M('flat', [['Posez le téléphone à plat, au milieu.', 'Lay the phone flat in the middle.'], ['Faites tourner la bouteille.', 'Spin the bottle.'], ['La personne désignée fait ce que dit la carte. Avec des mots, sans contact.', 'Whoever it picks does what the card says. Words only, no contact.']], [['La bouteille tourne sur le téléphone du créateur.', 'The bottle spins on the host’s phone.'], ['Elle désigne une ou deux personnes.', 'It picks one or two players.'], ['La carte s’affiche partout. Avec des mots, sans contact.', 'The card appears everywhere. Words only, no contact.']]),
-    wyr: M('table', [['Quelqu’un lit les deux choix à voix haute.', 'Someone reads both options out loud.'], ['Chacun choisit son camp. Interdit de dire « les deux ».', 'Everyone picks a side. “Both” is not allowed.'], ['Touchez une fois par voix, puis débattez.', 'Tap once per vote, then argue about it.']], [['Vous voyez tous les deux mêmes choix.', 'You all see the same two options.'], ['Touche ton camp.', 'Tap your side.'], ['Le résultat tombe quand tout le monde a voté.', 'The result drops once everyone has voted.']]),
-    who: M('table', [['Quelqu’un lit la question à voix haute.', 'Someone reads the question out loud.'], ['Lancez 3, 2, 1 : tout le monde pointe quelqu’un du doigt.', 'Hit 3, 2, 1: everyone points at someone.'], ['La personne la plus désignée se défend.', 'Whoever got the most fingers defends themselves.']], [['Tout le monde reçoit la même question.', 'Everyone gets the same question.'], ['Touche le prénom de la personne qui correspond le mieux.', 'Tap whoever fits it best.'], ['Le résultat s’affiche partout en même temps.', 'The result appears everywhere at once.']]),
-    price: M('table', [['Quelqu’un lit la situation à voix haute.', 'Someone reads the situation out loud.'], ['Chacun annonce combien il demande pour le faire.', 'Everyone says how much they’d want to do it.'], ['Le moins cher justifie son prix.', 'The cheapest player has to explain.']], [['Lis la situation.', 'Read the situation.'], ['Tape ton prix en secret.', 'Type your price in secret.'], ['Tous les prix se révèlent ensemble.', 'All prices are revealed together.']]),
-    never: M('table', [['Quelqu’un lit la phrase à voix haute.', 'Someone reads the sentence out loud.'], ['Lève un doigt si tu l’as déjà fait.', 'Raise a finger if you have done it.'], ['Les doigts levés racontent, s’ils veulent.', 'Raised fingers tell the story, if they like.']], [['Lis la phrase.', 'Read the sentence.'], ['Réponds en secret : « Je l’ai fait » ou « Jamais ».', 'Answer in secret: “I have” or “Never”.'], ['On découvre combien l’ont fait. À vous de trouver qui.', 'You see how many have. Work out who.']]),
-    lie: M('give', [['La personne désignée prépare quatre phrases sur elle.', 'The chosen player prepares four statements about themselves.'], ['Trois sont vraies, une est fausse.', 'Three are true, one is false.'], ['Les autres votent pour trouver le mensonge.', 'The others vote to find the lie.']]),
-    duel: M('between', [['Deux joueurs s’affrontent sur le même défi.', 'Two players take on the same challenge.'], ['Ils ont environ une minute.', 'They get about a minute.'], ['Les autres votent pour le gagnant.', 'Everyone else votes for the winner.']]),
-    flag: M('table', [['Quelqu’un lit le comportement à voix haute.', 'Someone reads the behaviour out loud.'], ['Chacun juge : vert, beige ou rouge.', 'Everyone judges: green, beige or red.'], ['Défendez votre avis.', 'Defend your verdict.']]),
-    rank: M('give', [['La personne désignée prend le téléphone.', 'The chosen player takes the phone.'], ['Elle range la liste dans l’ordre indiqué.', 'They put the list in order.'], ['Le groupe conteste. À l’aveugle, on place sans connaître la suite.', 'The group objects. In blind mode, you place items without seeing what’s next.']]),
-    story: M('give', [['La personne désignée lit la carte à voix haute.', 'The chosen player reads the card out loud.'], ['Elle raconte son histoire vraie.', 'They tell their true story.'], ['« Relancer » pose une question de plus.', '“Dig deeper” asks a follow-up.']]),
-    dark: M('give', [['La personne désignée lit la question à voix haute.', 'The chosen player reads the question out loud.'], ['Elle répond si elle en a envie. Passer est gratuit.', 'They answer if they feel like it. Skipping is free.'], ['Ce qui se dit ici reste ici.', 'What’s said here stays here.']]),
-    five: M('other', [['Quelqu’un d’autre tient le téléphone et lit la carte.', 'Someone else holds the phone and reads the card.'], ['Il lance le chrono.', 'They start the timer.'], ['La personne désignée donne trois réponses avant la fin.', 'The chosen player gives three answers before time runs out.']]),
-    impostor: M('pass', [['Le téléphone passe de main en main. Chacun lit son mot en secret.', 'Pass the phone around. Everyone reads their word in secret.'], ['Une personne n’a pas le même mot, sans le savoir. Donnez un indice chacun.', 'One player has a different word and doesn’t know it. Give one clue each.'], ['Votez pour démasquer l’imposteur.', 'Vote to unmask the impostor.']], [['Ton mot s’affiche sur ton téléphone. Une personne n’a pas le même.', 'Your word is on your phone. One player’s is different.'], ['Donnez un indice chacun, à voix haute, sans dire le mot.', 'Give one clue each, out loud, without saying the word.'], ['Votez pour démasquer l’imposteur.', 'Vote to unmask the impostor.']]),
-    court: M('table', [['Quelqu’un lit l’accusation à voix haute.', 'Someone reads the charge out loud.'], ['Une personne accuse, une autre défend.', 'One player prosecutes, another defends.'], ['Les autres votent : coupable ou innocent.', 'The others vote: guilty or not guilty.']]),
-    deep: M('give', [['La personne désignée lit la question à voix haute.', 'The chosen player reads the question out loud.'], ['Elle prend le temps de répondre.', 'They take their time to answer.'], ['Les autres écoutent, puis peuvent répondre aussi.', 'The others listen, then may answer too.']]),
-    hot: M('table', [['Quelqu’un lit l’opinion à voix haute.', 'Someone reads the opinion out loud.'], ['Chacun donne une note : 1 = pas d’accord, 10 = tout à fait.', 'Everyone scores it: 1 = disagree, 10 = totally.'], ['La note la plus à part s’explique.', 'The odd one out explains.']]),
-    yesno: M('table', [['Quelqu’un lit la question à voix haute.', 'Someone reads the question out loud.'], ['Tout le monde répond oui ou non en même temps.', 'Everyone says yes or no at the same time.'], ['Interdit de se justifier. C’est le but.', 'No explaining allowed. That’s the point.']]),
-    clash: M('between', [['Deux joueurs, un sujet. Posez le téléphone entre vous.', 'Two players, one topic. Put the phone between you.'], ['20 secondes chacun, sans se couper la parole.', '20 seconds each, no interrupting.'], ['La table vote pour le gagnant.', 'The table votes for the winner.']]),
-    anon: M('pass', [['Le téléphone passe de main en main. Chacun écrit sa réponse en secret.', 'Pass the phone around. Everyone writes an answer in secret.'], ['Les réponses s’affichent une par une, sans nom.', 'Answers appear one by one, without names.'], ['Devinez qui a écrit quoi, puis révélez.', 'Guess who wrote what, then reveal.']], [['Écris ta réponse. Personne ne verra ton nom.', 'Write your answer. Nobody will see your name.'], ['Les réponses s’affichent une par une.', 'Answers appear one by one.'], ['Vote pour trouver l’auteur. Si personne ne trouve, il marque 2 points.', 'Vote for the author. If nobody gets it, they score 2.']]),
-    point: M('table', [['Quelqu’un lit la phrase à voix haute.', 'Someone reads the sentence out loud.'], ['Lancez 3, 2, 1. À zéro, tout le monde pointe quelqu’un du doigt.', 'Hit 3, 2, 1. On zero, everyone points at someone.'], ['La personne la plus pointée dit si c’est vrai.', 'Whoever gets the most fingers says if it’s true.']], [['Tout le monde voit la même phrase.', 'Everyone sees the same sentence.'], ['Touche le prénom de la personne à qui tu penses.', 'Tap the name of the person you’re thinking of.'], ['Le résultat tombe partout. La personne désignée dit si c’est vrai.', 'The result drops everywhere. The chosen one says if it’s true.']]),
-    move: M('table', [['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'], ['Tout le monde bouge en même temps. On ne ment pas.', 'Everyone moves at the same time. No lying.'], ['Regardez qui a bougé, et posez les questions.', 'Look who moved, then ask your questions.']]),
-    fill: M('pass', [['Le téléphone passe de main en main. Chacun écrit la fin de la phrase en secret.', 'Pass the phone around. Everyone writes the ending in secret.'], ['Lisez toutes les fins à voix haute, sans dire qui a écrit quoi.', 'Read every ending out loud, without saying who wrote it.'], ['Votez pour la meilleure. Les auteurs se dévoilent à la fin.', 'Vote for the best one. The authors are revealed at the end.']], [['Écris la fin de la phrase. Personne ne verra ton nom.', 'Write the ending. Nobody will see your name.'], ['Vote pour ta préférée, sauf la tienne.', 'Vote for your favourite, but not your own.'], ['Les auteurs se dévoilent. La meilleure fin marque un point.', 'The authors are revealed. The best ending scores a point.']]),
-    guess: M('pass', [['Le téléphone passe : la personne visée écrit sa vraie réponse en secret.', 'Pass the phone: the player in question writes their real answer in secret.'], ['Les autres écrivent ce qu’elle a répondu, selon eux.', 'The others write what they think it is.'], ['On révèle tout et on touche les bonnes réponses.', 'Reveal everything and tap the right ones.']], [['La personne visée écrit sa vraie réponse.', 'The player in question writes their real answer.'], ['Les autres essaient de deviner.', 'The others try to guess it.'], ['On révèle tout d’un coup.', 'Everything is revealed at once.']]),
-    judge: M('pass', [['Le téléphone passe de main en main, sauf chez la personne visée. Chacun écrit sa réponse sur elle.', 'Pass the phone to everyone except the player in question. Each writes an answer about them.'], ['Rendez le téléphone à la personne visée. Elle lit tout et choisit sa préférée.', 'Hand it back to that player. They read everything and pick a favourite.'], ['La réponse choisie marque un point. Les autres risquent un gage.', 'The chosen answer scores a point. The others risk a forfeit.']], [['Une question tombe sur quelqu’un. Écris ta réponse en secret.', 'A question lands on someone. Write your answer in secret.'], ['La personne visée lit tout et choisit sa préférée, sans les noms.', 'That player reads everything and picks a favourite, no names shown.'], ['La réponse choisie marque un point. Les autres risquent un gage.', 'The chosen answer scores a point. The others risk a forfeit.']]),
-    bazar: M('table', [['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'], ['Faites tout de suite ce qu’elle dit.', 'Do what it says, right away.'], ['Quelqu’un a perdu ? Touchez « Tirer un gage ». On peut toujours refuser.', 'Someone lost? Tap “Draw a forfeit”. You can always refuse.']]),
-    chaos: M('table', [['Tous les jeux sont mélangés.', 'Every game is shuffled together.'], ['Chaque carte dit qui joue et où poser le téléphone.', 'Each card says who’s playing and where the phone goes.'], ['Touchez Suivant et laissez-vous faire.', 'Tap Next and go with it.']])
-  };
-  /* la règle d'un jeu entier, montrée une seule fois ; le « ? » d'une carte garde le détail de sa mécanique */
-  window.AFTER_GAME_RULES = {
-    pointe: [['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'], ['3, 2, 1 : tout le monde désigne quelqu’un.', '3, 2, 1: everyone picks someone.'], ['La personne la plus désignée s’explique. Parfois la question reste secrète, et une pièce décide.', 'Whoever gets picked most explains. Sometimes the question stays secret and a coin decides.']],
-    verite: [['Une personne est désignée, au hasard ou par la bouteille.', 'Someone is picked, at random or by the bottle.'], ['Action, vérité ou surprise : à elle de choisir.', 'Truth, dare or surprise: their call.'], ['Elle répond ou joue la scène. Passer est gratuit.', 'They answer or perform. Skipping is free.']],
-    jamais: [['Quelqu’un lit la phrase à voix haute.', 'Someone reads the sentence out loud.'], ['Lève un doigt, ou bouge si la carte le demande.', 'Raise a finger, or move if the card says so.'], ['On regarde qui l’a fait, et on veut l’histoire.', 'See who has done it, then ask for the story.']],
-    camp: [['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'], ['Chacun prend position : un camp, un drapeau, une note ou un prix.', 'Everyone takes a stand: a side, a flag, a score or a price.'], ['On découvre les votes, et on débat.', 'See the votes, then argue about them.']],
-    couette: [['La personne désignée lit la question à voix haute.', 'The chosen player reads the question out loud.'], ['Elle répond si elle en a envie. Passer est gratuit.', 'They answer if they feel like it. Skipping is free.'], ['Ce qui se dit ici reste ici.', 'What’s said here stays here.']],
-    ring: [['Deux joueurs s’affrontent, ou une personne est accusée.', 'Two players face off, or someone stands accused.'], ['Chacun défend sa cause, sans se couper la parole.', 'Each side makes its case, no interrupting.'], ['La table vote.', 'The table votes.']],
-    plume: [['Chacun écrit sa réponse en secret.', 'Everyone writes an answer in secret.'], ['On lit tout, sans dire qui a écrit quoi.', 'Read them all, without saying who wrote what.'], ['On vote ou on devine, puis les auteurs tombent.', 'Vote or guess, then the authors are revealed.']],
-    bazar: [['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'], ['Faites tout de suite ce qu’elle dit : agir, répondre vite ou classer.', 'Do what it says right away: act, answer fast or rank.'], ['Perdu ? Tirez un gage. On peut toujours refuser.', 'Lost? Draw a forfeit. You can always refuse.']],
-    dossiers: [['La personne désignée lit la carte à voix haute.', 'The chosen player reads the card out loud.'], ['Elle raconte quelque chose de vrai.', 'They tell something true.'], ['Les autres écoutent, puis relancent.', 'The others listen, then dig deeper.']],
-    bluff: [['Quelqu’un cache quelque chose : un mot différent ou un mensonge.', 'Someone’s hiding something: a different word or a lie.'], ['Chaque carte dit qui parle et comment.', 'Each card says who talks and how.'], ['Votez pour démasquer le menteur.', 'Vote to unmask the liar.']]
+    point: M('table', [
+      ['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'],
+      ['3, 2, 1 : tout le monde pointe quelqu’un du doigt, en même temps.', '3, 2, 1: everyone points at someone, at the same time.'],
+      ['La personne la plus pointée s’explique.', 'Whoever gets the most fingers has to explain.']
+    ], [
+      ['Tout le monde voit la même carte.', 'Everyone sees the same card.'],
+      ['Touche le prénom de la personne à qui tu penses.', 'Tap the name of the person you’re thinking of.'],
+      ['Le résultat tombe partout. La personne la plus désignée s’explique.', 'The result drops everywhere. Whoever got picked most has to explain.']
+    ]),
+    tod: M('flat', [
+      ['Faites tourner la bouteille. Elle désigne quelqu’un.', 'Spin the bottle. It picks someone.'],
+      ['Cette personne choisit : action, vérité ou surprise.', 'That person chooses: truth, dare or surprise.'],
+      ['Elle répond ou joue la scène. Passer est toujours permis.', 'They answer or perform. Skipping is always allowed.']
+    ], [
+      ['La bouteille tourne chez la personne qui a créé la partie.', 'The bottle spins on the host’s phone.'],
+      ['La personne désignée choisit sur son téléphone : action, vérité ou surprise.', 'Whoever it picks chooses on their phone: truth, dare or surprise.'],
+      ['La carte s’affiche partout. Elle répond ou joue la scène.', 'The card appears everywhere. They answer or perform.']
+    ]),
+    never: M('table', [
+      ['Quelqu’un lit la phrase à voix haute.', 'Someone reads the sentence out loud.'],
+      ['Lève un doigt si tu l’as déjà fait. On ne ment pas.', 'Raise a finger if you have done it. No lying.'],
+      ['Les doigts levés racontent, s’ils veulent.', 'Raised fingers tell the story, if they like.']
+    ], [
+      ['Tout le monde voit la même phrase.', 'Everyone sees the same sentence.'],
+      ['Réponds en secret : « Je l’ai fait » ou « Jamais ».', 'Answer in secret: “I have” or “Never”.'],
+      ['On découvre combien l’ont fait. Racontez, si vous voulez.', 'You see how many have. Tell the story, if you like.']
+    ]),
+    wyr: M('table', [
+      ['Quelqu’un lit la carte et les réponses à voix haute.', 'Someone reads the card and the answers out loud.'],
+      ['Chacun choisit une réponse, en même temps. Touchez une fois par voix.', 'Everyone picks one answer, all at once. Tap once per vote.'],
+      ['Le camp le plus petit se défend en premier.', 'The smaller side defends itself first.']
+    ], [
+      ['Tout le monde voit la même carte et les mêmes réponses.', 'Everyone sees the same card and the same answers.'],
+      ['Touche ta réponse.', 'Tap your answer.'],
+      ['Le résultat tombe quand tout le monde a voté. Le camp le plus petit se défend.', 'The result drops once everyone has voted. The smaller side defends itself.']
+    ]),
+    coin: M('secret', [
+      ['Une seule personne lit la question, en secret.', 'One player reads the question in secret.'],
+      ['Elle répond à voix haute par un prénom de la table.', 'They answer out loud with someone’s name.'],
+      ['La personne citée lance la pièce. Pile : on révèle la question. Face : elle reste secrète.', 'Whoever was named flips the coin. Tails: the question is revealed. Heads: it stays secret.']
+    ]),
+    clash: M('between', [
+      ['Deux joueurs s’affrontent sur la même carte.', 'Two players face off over the same card.'],
+      ['Chacun a 20 secondes pour convaincre, sans se faire couper.', 'Each gets 20 seconds to win you over, no interruptions.'],
+      ['La table vote. Qui perd fait un vrai compliment à l’autre.', 'The table votes. The loser pays the winner a sincere compliment.']
+    ]),
+    fill: M('pass', [
+      ['Le téléphone passe de main en main. Chacun écrit sa réponse en secret.', 'Pass the phone around. Everyone writes an answer in secret.'],
+      ['Lisez toutes les réponses à voix haute, sans les noms, et votez pour la meilleure.', 'Read every answer out loud, without names, and vote for the best.'],
+      ['Devinez qui a écrit quoi, puis révélez les noms.', 'Guess who wrote what, then reveal the names.']
+    ], [
+      ['Écris ta réponse sur ton téléphone.', 'Write your answer on your phone.'],
+      ['Toutes les réponses s’affichent sans les noms. Vote pour la meilleure, sauf la tienne.', 'All the answers appear without names. Vote for the best one, but not your own.'],
+      ['Devinez qui a écrit quoi, puis les noms tombent.', 'Guess who wrote what, then the names drop.']
+    ]),
+    bazar: M('table', [
+      ['Quelqu’un lit la carte à voix haute.', 'Someone reads the card out loud.'],
+      ['Faites tout de suite ce qu’elle dit.', 'Do what it says, right away.'],
+      ['Qui perd, rate ou traîne prend un gage. On peut toujours refuser.', 'Lose, fail or dawdle and you take a forfeit. You can always refuse.']
+    ]),
+    impostor: M('pass', [
+      ['Le téléphone passe : chacun lit son mot en secret. Une personne n’a pas le même, et elle ne le sait pas.', 'Pass the phone: everyone reads their word in secret. One player’s is different, and they don’t know it.'],
+      ['Chacun donne un indice, en un mot, sans dire le sien. Faites deux tours.', 'Everyone gives a one-word clue, without saying their word. Go round twice.'],
+      ['Votez. Démasqué, l’imposteur peut encore gagner en devinant votre mot.', 'Vote. If caught, the impostor can still win by guessing your word.']
+    ], [
+      ['Lis ton mot en secret. Une personne n’a pas le même, et elle ne le sait pas.', 'Read your word in secret. One player’s is different, and they don’t know it.'],
+      ['Chacun donne un indice à voix haute, en un mot, sans dire le sien. Faites deux tours.', 'Everyone gives a one-word clue out loud, without saying their word. Go round twice.'],
+      ['Votez. Démasqué, l’imposteur peut encore gagner en devinant votre mot.', 'Vote. If caught, the impostor can still win by guessing your word.']
+    ]),
+    story: M('give', [
+      ['La personne désignée lit la carte à voix haute.', 'The chosen player reads the card out loud.'],
+      ['Elle raconte quelque chose de vrai.', 'They tell something true.'],
+      ['Les autres écoutent, puis posent leurs questions. « Relancer » en propose.', 'The others listen, then ask questions. “Dig deeper” suggests some.']
+    ]),
+    dark: M('give', [
+      ['La personne désignée lit la question à voix haute.', 'The chosen player reads the question out loud.'],
+      ['Elle répond si elle en a envie. Passer est gratuit.', 'They answer if they feel like it. Skipping is free.'],
+      ['Ce qui se dit ici reste ici.', 'What’s said here stays here.']
+    ]),
+    chaos: M('table', [
+      ['Les jeux se mélangent. Le nom du jeu est toujours écrit en haut.', 'The games are mixed. The name of the game is always at the top.'],
+      ['À chaque nouveau jeu, sa règle s’affiche avant la première carte.', 'Each new game shows its rule before the first card.'],
+      ['Un doute ? Touchez le « ? » en haut à droite.', 'Not sure? Tap the “?” at the top right.']
+    ])
   };
   window.AFTER_POS = {
-    table: ['Au milieu. Quelqu’un lit à voix haute.', 'In the middle. Someone reads it out.'], give: ['Donne le téléphone à {n}.', 'Hand the phone to {n}.'], secret: ['Donne le téléphone à {n}. Les autres, on ne regarde pas.', 'Hand the phone to {n}. No peeking.'],
+    table: ['Au milieu. Quelqu’un lit à voix haute.', 'In the middle. Someone reads it out.'], centre: ['Téléphone au milieu de la table.', 'Phone in the middle of the table.'], give: ['Donne le téléphone à {n}.', 'Hand the phone to {n}.'], secret: ['Donne le téléphone à {n}. Les autres, on ne regarde pas.', 'Hand the phone to {n}. No peeking.'],
     flat: ['Téléphone à plat, au milieu de la table.', 'Phone flat, in the middle of the table.'], between: ['Téléphone entre {n} et {m}.', 'Phone between {n} and {m}.'], other: ['{n} répond. Quelqu’un d’autre tient le téléphone.', '{n} answers. Someone else holds the phone.'], pass: ['Le téléphone va passer de main en main.', 'The phone is about to go round the table.']
   };
 })();

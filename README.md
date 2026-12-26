@@ -2,7 +2,7 @@
 
 <img src="images/couverture-carree.png" width="420" alt="AFTER.">
 
-Le party game qui réunit dix jeux de soirée et plus de 3 000 cartes, en français et en anglais. Un seul téléphone qui tourne, ou chacun le sien avec un QR code. Pour adultes.
+Le party game qui réunit onze jeux de soirée et plus de 1 800 cartes, en français et en anglais. Un seul téléphone qui tourne, ou chacun le sien avec un QR code. Pour adultes.
 
 ## L'ouvrir
 
@@ -44,7 +44,7 @@ Pour jouer, aucun compte GitHub. Pour ta version, soit **Code > Download ZIP** (
 
 ## Les images
 
-<img src="images/ecran-1.png" width="180" alt="L’accueil et ses dix jeux"> <img src="images/ecran-2.png" width="180" alt="Choisis ton camp"> <img src="images/ecran-3.png" width="180" alt="Je n’ai jamais">
+<img src="images/ecran-1.png" width="180" alt="L’accueil et ses onze jeux"> <img src="images/ecran-2.png" width="180" alt="Choisis ton camp"> <img src="images/ecran-3.png" width="180" alt="Je n’ai jamais">
 
 Dans `images/` : la couverture carrée (1080 × 1080), les captures d'écran et les trois tailles du widget. `thumb.png` est l'aperçu du lien (1200 × 630).
 
@@ -55,7 +55,7 @@ Les téléphones se parlent par des relais MQTT publics et gratuits, listés dan
 ## Fichiers
 
 - `index.html`, `css/`, `js/` : l'appli
-- `js/cards-*.js` : les cartes, `js/i18n.js` : les textes
+- `js/jeu-*.js` : les cartes, un fichier par jeu, `js/rules.js` : les règles, `js/suites.js` : les relances et les gages, `js/i18n.js` : les textes
 - `sw.js` : la copie qui permet de jouer sans réseau
 - `outils/version.cjs` : à lancer après une modification (`node outils/version.cjs`), pour que tout le monde reçoive la même version
 - `vendor/` : React, htm et le générateur de QR code

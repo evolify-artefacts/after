@@ -14,11 +14,11 @@
 
   /* avec qui on joue : le mélange de jeux, l'intensité, et la place des questions intimes (hot, 0 à 5) */
   const PRESETS = {
-    work: { ax: [5, 0, 3, 3, 3, 2, 4], hot: 0, modes: ['point', 'who', 'yesno', 'never', 'wyr', 'judge', 'fill', 'bazar', 'tod', 'flag', 'hot', 'clash', 'coin', 'move', 'story', 'rank', 'lie', 'impostor', 'court', 'duel', 'guess', 'price', 'five'] },
-    meet: { ax: [5, 2, 4, 4, 4, 3, 4], hot: 1, modes: ['move', 'point', 'who', 'wyr', 'yesno', 'never', 'tod', 'fill', 'judge', 'five', 'guess', 'rank', 'lie', 'flag', 'price', 'story'] },
-    friends: { ax: [5, 4, 5, 5, 5, 4, 5], hot: 3, modes: ['point', 'who', 'move', 'tod', 'never', 'fill', 'judge', 'bazar', 'clash', 'duel', 'coin', 'anon', 'wyr', 'price', 'flag', 'story', 'court', 'yesno', 'five', 'guess', 'impostor'] },
-    party: { ax: [5, 5, 5, 5, 4, 5, 5], hot: 4, modes: ['point', 'move', 'bazar', 'never', 'tod', 'bottle', 'who', 'clash', 'duel', 'coin', 'anon', 'fill', 'judge', 'five', 'yesno', 'wyr', 'court', 'dark'] },
-    close: { ax: [5, 5, 5, 5, 5, 4, 4], hot: 5, modes: ['dark', 'tod', 'never', 'wyr', 'yesno', 'flag', 'price', 'story', 'deep', 'bottle', 'point', 'coin', 'anon', 'move'] }
+    work: { ax: [5, 0, 3, 3, 3, 2, 4], hot: 0, modes: ['point', 'wyr', 'never', 'fill', 'bazar', 'tod', 'clash', 'coin', 'story', 'impostor'] },
+    meet: { ax: [5, 2, 4, 4, 4, 3, 4], hot: 1, modes: ['point', 'wyr', 'never', 'tod', 'fill', 'bazar', 'story', 'impostor'] },
+    friends: { ax: [5, 4, 5, 5, 5, 4, 5], hot: 3, modes: ['point', 'tod', 'never', 'wyr', 'coin', 'clash', 'fill', 'bazar', 'story', 'impostor'] },
+    party: { ax: [5, 5, 5, 5, 4, 5, 5], hot: 4, modes: ['point', 'bazar', 'tod', 'never', 'clash', 'coin', 'fill', 'wyr', 'dark'] },
+    close: { ax: [5, 5, 5, 5, 5, 4, 4], hot: 5, modes: ['dark', 'tod', 'never', 'wyr', 'story', 'point', 'coin', 'fill'] }
   };
   const HOT_AX = [0, 2, 4, 5, 5, 5], HOT_SHARE = [0, 0, .1, .22, .4, .62];
   const axObj = a => { const o = {}; AXES.forEach((k, i) => o[k] = a[i]); return o; };
@@ -29,7 +29,7 @@
       v: 1, id: 's' + seed.toString(36) + Date.now().toString(36), seed: o.seed || seed.toString(36), seeded: !!o.seed, rng: seed,
       players: o.players.map(p => ({ ...p })), names: Object.fromEntries(o.players.map(p => [p.id, p.name])), group: o.group || '',
       modes: o.modes.slice(), ax: { ...o.ax }, excl: (o.excl || []).slice(), drink: o.drink || 'free', compete: !!o.compete, auto: !!o.auto, minutes: o.minutes || 0, len: o.len || 0, tone: o.tone || '', hot: o.hot == null ? null : o.hot, only: !!o.only, gk: o.gk || '',
-      order: o.order || 'random', events: o.events !== false, coinRule: o.coinRule || 'tails', fiveSec: o.fiveSec || 5, impNoWord: !!o.impNoWord,
+      order: o.order || 'random', events: o.events !== false, fiveSec: o.fiveSec || 5,
       phase: 0, phaseManual: false, dir: 1, started: o.now || Date.now(), counts: {}, pts: {}, votes: {}, wins: {}, seen: {}, hist: [], idx: -1, n: 0, lastEv: 0, recentVars: [], rule: null, missions: [], likes: {}, k: 0
     };
   }
@@ -74,7 +74,7 @@
   /* pendant un même tirage, chaque paquet n'est calculé qu'une fois ; « mark » le remet à zéro */
   let memo = null; const parJeu = new WeakMap();
   /* les cartes d'un jeu, triées une seule fois */
-  function ofMode(ctx, mode) { let o = parJeu.get(ctx.cards); if (!o) parJeu.set(ctx.cards, o = {}); return o[mode] || (o[mode] = ctx.cards.filter(c => mode === 'bottle' ? c.deck === 'bottle' : MODES[mode].decks.includes(c.deck))); }
+  function ofMode(ctx, mode) { let o = parJeu.get(ctx.cards); if (!o) parJeu.set(ctx.cards, o = {}); return o[mode] || (o[mode] = ctx.cards.filter(c => c.mode === mode)); }
   /* reste-t-il une carte ? on s'arrête à la première trouvée */
   const any = (s, ctx, mode, seenToo) => ofMode(ctx, mode).some(c => (seenToo || !s.seen[c.id]) && groupOk(s, c, ctx) && castable(s, c));
   function pool(s, ctx, mode, seenToo) {
@@ -87,11 +87,11 @@
 
   /* ——— phases ——— */
   const PH = [
-    { cap: { s: 1, p: 2, g: 3, d: 2 }, w: { who: 1.6, point: 1.8, move: 2, never: 1.4, wyr: 1.5, yesno: 1.5, hot: 1.3, coin: .4, court: .4, dark: .1, deep: .3, impostor: .5 } },
-    { cap: { s: 2, p: 3, d: 3 }, w: { clash: 1.3, fill: 1.4, judge: 1.3, bazar: 1.4, anon: 1.2, story: 1.5, duel: 1.5, who: 1.2, point: 1.6, move: 1.5, price: 1.3, five: 1.3, dark: .8 } },
-    { cap: {}, w: { coin: 1.7, fill: 1.5, judge: 1.5, bazar: 1.5, clash: 1.6, anon: 1.7, impostor: 1.6, court: 1.6, lie: 1.5, wyr: 1.3, bottle: 1.4, dark: .8 } },
-    { cap: {}, w: { dark: 1.8, anon: 1.6, coin: 1.4, deep: 1.5, tod: 1.3, never: 1.2, five: .5 } },
-    { cap: {}, w: { deep: 1.8, story: 1.7, guess: 1.4, rank: 1.2, impostor: .3, five: .5 } }
+    { cap: { s: 1, p: 2, g: 3, d: 2 }, w: { point: 1.8, bazar: 1.5, never: 1.4, wyr: 1.6, coin: .4, clash: .7, dark: .1, story: .8, impostor: .5 } },
+    { cap: { s: 2, p: 3, d: 3 }, w: { point: 1.5, bazar: 1.5, clash: 1.4, fill: 1.4, wyr: 1.3, story: 1.3, dark: .8 } },
+    { cap: {}, w: { coin: 1.7, fill: 1.6, bazar: 1.4, clash: 1.6, tod: 1.4, impostor: 1.6, wyr: 1.2, dark: .8 } },
+    { cap: {}, w: { dark: 1.8, fill: 1.5, coin: 1.4, tod: 1.3, never: 1.2, story: 1.2, bazar: .8 } },
+    { cap: {}, w: { story: 1.9, dark: 1.3, tod: 1.2, impostor: .3, bazar: .5 } }
   ];
   function autoPhase(s, now) {
     if (!s.auto || s.phaseManual) return s.phase;
@@ -138,7 +138,7 @@
       if (!p) { const L = P.filter(x => !used.includes(x.id) && !(fixed || []).includes(x.id) && allows(x, c, true)); if (!L.length) return null; p = fairest(s, L); }
       used.push(p.id); active.push(p.id);
     }
-    const solo = MODES[c.mode].cast === 'solo' || c.activeN === 0;
+    const solo = c.cast === 'solo' || c.activeN === 0;
     if (!solo) { ['A', 'B'].slice(0, c.activeN).forEach((l, i) => { map[l] = active[i]; const k = letters.indexOf(l); if (k >= 0) letters.splice(k, 1); }); }
     for (const l of letters) { const L = P.filter(x => !used.includes(x.id) && allows(x, c, false)); if (!L.length) return null; const p = c.activeN ? pick(s, L) : fairest(s, L); used.push(p.id); map[l] = p.id; }
     return { card: c.id, active, map, vars: drawVars(s, c), named: c.letters.map(l => map[l]).filter(x => x && !active.includes(x)) };
@@ -153,84 +153,55 @@
       mark(s, w.id); const P = present(s); inst.pair = w.id; inst.flip = ri(s, 2); inst.imp = pick(s, P).id; inst.order = shuffle(s, P.map(p => p.id));
       inst.active = []; inst.map = {}; inst.vars = {}; inst.heat = 1; return inst;
     }
-    if (mode === 'bottle') {
-      const P = present(s), last = s.lastBottle, L = P.length > 2 ? P.filter(p => p.id !== last) : P, a = pick(s, L); s.lastBottle = a.id;
-      const others = P.filter(p => p.id !== a.id), b = pick(s, others);
-      const opts = [];
-      const tryDeck = (variant, f, w, fx) => { const cs = ctx.cards.filter(c => f(c) && groupOk(s, c, ctx) && castable(s, c) && (seenToo || !s.seen[c.id]) && genderOk(s, c, fx) && allows(a, c, true) && (fx.length < 2 || allows(b, c, true))); if (cs.length) opts.push({ variant, cs, w, fx }); };
-      tryDeck('truth', c => c.deck === 'truth', 2, [a.id]); tryDeck('action', c => c.deck === 'action', 1.6, [a.id]); tryDeck('story', c => c.deck === 'story', 1, [a.id]);
-      tryDeck('duel', c => c.deck === 'duel', 1.2, [a.id, b.id]); tryDeck('compliment', c => c.variant === 'compliment', 1, [a.id, b.id]); tryDeck('cross', c => c.variant === 'cross', 1.6, [a.id, b.id]);
-      tryDeck('flirt', c => c.variant === 'flirt', 1.6, [a.id, b.id]);
-      if (!opts.length) return null;
-      const o = wpick(s, opts, x => x.w), c = chooseCard(s, ctx, o.cs), k = castCard(s, c, o.fx); if (!k) return null;
-      mark(s, c.id); charge(s, k.active); return { ...inst, ...k, variant: o.variant, circle: P.map(p => p.id), jit: rnd(s) * .5 - .25, heat: heat(c) };
-    }
     if (mode === 'tod') {
-      const T = pool(s, ctx, 'tod', seenToo), t = chooseCard(s, ctx, T.filter(c => c.deck === 'truth')), a0 = T.filter(c => c.deck === 'action');
+      /* la bouteille désigne une personne ; elle choisira action ou vérité. Les actions peuvent viser quelqu'un d'autre ({B}) */
+      const T = pool(s, ctx, 'tod', seenToo), t = chooseCard(s, ctx, T.filter(c => c.deck === 'truth')), a0 = T.filter(c => c.deck !== 'truth');
       const first = t || chooseCard(s, ctx, a0); if (!first) return null;
-      const k1 = castCard(s, first); if (!k1) return null; const who = k1.active[0], alt = {}; alt[first.deck] = k1;
-      if (first.deck === 'truth') { const pl = s.players.find(p => p.id === who), a = chooseCard(s, ctx, a0.filter(c => allows(pl, c, true) && genderOk(s, c, [who]))); if (a) { const k2 = castCard(s, a, [who]); if (k2) alt.action = k2; } }
-      charge(s, [who]); return { ...inst, active: [who], map: {}, vars: {}, card: null, alt, heat: heat(first) };
+      const k1 = castCard(s, first); if (!k1) return null; const who = k1.active[0], alt = {}; alt[first === t ? 'truth' : 'action'] = k1;
+      if (first === t) { const pl = s.players.find(p => p.id === who), a = chooseCard(s, ctx, a0.filter(c => allows(pl, c, true) && genderOk(s, c, [who]))); if (a) { const k2 = castCard(s, a, [who]); if (k2) alt.action = k2; } }
+      charge(s, [who]); return { ...inst, active: [who], map: {}, vars: {}, card: null, alt, circle: present(s).map(p => p.id), jit: rnd(s) * .5 - .25, heat: heat(first) };
     }
     const c = chooseCard(s, ctx, pool(s, ctx, mode, seenToo)); if (!c) return null;
     const k = castCard(s, c); if (!k) return null; mark(s, c.id); charge(s, k.active);
     if (!k.active.length) charge(s, k.named, .5);
-    const out = { ...inst, ...k, heat: heat(c) };
-    if (c.deck === 'rank') out.order = c.itemsFr[0] === '@players' ? shuffle(s, present(s).map(p => p.id)).slice(0, 6) : shuffle(s, c.itemsFr.map((_, i) => i));
-    if (mode === 'court') { const o = shuffle(s, present(s).filter(p => p.id !== k.active[0]).map(p => p.id)); out.roles = { pros: o[0], def: o[1] || null }; out.pen = ri(s, 6); }
+    const out = { ...inst, ...k, deck: c.deck, heat: heat(c) };
     return out;
   }
   function availableModes(s, ctx, seenToo) { return modesOn(s).filter(m => m === 'impostor' ? wordPool(s, seenToo).length : any(s, ctx, m, seenToo)); }
-  /* ——— les jeux : une famille est un seul jeu, toutes ses cartes sont dans le même paquet ——— */
-  const FAM = Object.fromEntries(C.GROUPS.map(g => [g.k, g])), famOf = m => MODES[m].fam;
-  /* dans un jeu : on tire au poids du paquet, et la variante (pièce, bouteille, prix…) sort une fois sur cinq, jamais deux fois de suite */
-  function inFam(s, ctx, L) {
-    const x = (FAM[famOf(L[0])] || {}).x, h = s.hist.slice(-2).map(i => i.mode), core = L.filter(m => m !== x);
-    if (!core.length) return L[0];
-    if (L.includes(x) && !h.includes(x) && s.hist.length && rnd(s) < .28) return x;
-    const size = m => m === 'impostor' ? 60 : m === 'lie' ? 45 : pool(s, ctx, m, false).length + 12;
-    return wpick(s, core, m => size(m) * (h.length > 1 && h[0] === m && h[1] === m ? .35 : 1));
-  }
-  /* un mélange de jeux : on reste deux fois sur trois sur le même, quatre cartes de suite au plus */
+  const famOf = m => MODES[m].fam;
+  /* un mélange de jeux : on reste deux fois sur trois sur le même, quatre cartes de suite au plus, pour avoir le temps de s'installer.
+     Les jeux longs (l'imposteur, écrit en secret) passent la main plus vite. */
+  const RESTE = { impostor: 0, fill: .3 };
   function chooseMode(s, ctx, avail, ban) {
-    const fams = [...new Set(avail.map(famOf))], h = s.hist.slice(-7).map(x => x.mode).filter(m => MODES[m]).slice(-4).map(famOf), last = h[h.length - 1], chaos = s.modes.includes('chaos');
-    if (fams.length > 1) {
-      if (!chaos && !ban && fams.includes(last) && !(h.length === 4 && h.every(f => f === last)) && rnd(s) < .66) return inFam(s, ctx, avail.filter(m => famOf(m) === last));
-      let L = fams.filter(f => f !== last); const f = wpick(s, L, k => {
-        const ms = avail.filter(m => famOf(m) === k); let w = Math.max(...ms.map(m => (m === 'dark' && s.hot != null ? [0, 0, .3, .5, 1.2, 2.4][s.hot] : MODES[m].w) * (s.auto ? (PH[s.phase].w[m] || 1) : 1))) * (h.includes(k) ? .4 : 1);
-        if (chaos && !s.hist.some(x => MODES[x.mode] && famOf(x.mode) === k)) w *= 3; /* tous les jeux doivent passer */
-        const l = ms.reduce((a, m) => a + (s.likes['m:' + m] || 0), 0); if (l) w *= Math.max(.4, Math.min(2, 1 + .15 * l)); return w;
-      }); return inFam(s, ctx, avail.filter(m => famOf(m) === f));
-    }
-    return inFam(s, ctx, avail);
+    if (avail.length < 2) return avail[0];
+    const h = s.hist.slice(-7).map(x => x.mode).filter(m => MODES[m]).slice(-4), last = h[h.length - 1], chaos = s.modes.includes('chaos');
+    if (!chaos && !ban && avail.includes(last) && !(h.length === 4 && h.every(m => m === last)) && rnd(s) < (last in RESTE ? RESTE[last] : .66)) return last;
+    return wpick(s, avail.filter(m => m !== last), m => {
+      let w = (m === 'dark' && s.hot != null ? [0, 0, .3, .5, 1.2, 2.4][s.hot] : MODES[m].w) * (s.auto ? (PH[s.phase].w[m] || 1) : 1) * (h.includes(m) ? .4 : 1);
+      if (chaos && !s.hist.some(x => x.mode === m)) w *= 3; /* tous les jeux doivent passer */
+      const l = s.likes['m:' + m] || 0; if (l) w *= Math.max(.4, Math.min(2, 1 + .15 * l)); return w;
+    });
   }
 
   /* ——— événements ——— */
-  const EV = ['plot', 'reverse', 'double', 'wild', 'side', 'gvote', 'secret', 'flash', 'compliment', 'lore', 'hotseat', 'team', 'comeback', 'rule'];
+  const EV = ['wild', 'side', 'secret', 'compliment', 'hotseat', 'team', 'rule'];
   const evi = (s, list) => { const ok = list.map((x, i) => i).filter(i => s.tone !== 'work' || C.isClean(list[i][0])); return ok.length ? ok[ri(s, ok.length)] : ri(s, list.length); };
   function buildEvent(s, ctx, avail, forced) {
     const P = present(s), E = window.AFTER_EVENTS, n = P.length, ax = s.ax;
     const drawFrom = (deck, fixed, k) => { const cs = ctx.cards.filter(c => c.deck === deck && groupOk(s, c, ctx) && castable(s, c) && !s.seen[c.id] && (!fixed || allows(P.find(p => p.id === fixed), c, true))); const out = []; for (let i = 0; i < k && cs.length; i++) { const c = chooseCard(s, ctx, cs); cs.splice(cs.indexOf(c), 1); const z = castCard(s, c, fixed ? [fixed] : null); if (z) out.push(z); } return out; };
     const can = {
-      plot: () => new Set(avail.map(famOf)).size > 2, reverse: () => s.order === 'table' && n > 2, double: () => avail.includes('tod') || avail.includes('story'), wild: () => new Set(avail.map(famOf)).size > 2, side: () => ax.a >= 2, gvote: () => avail.includes('who'),
-      secret: () => ax.a >= 1 && ax.h >= 2 && n > 2, flash: () => n >= 2, compliment: () => n > 2 && ax.d >= 1, lore: () => avail.includes('story'), hotseat: () => avail.includes('tod') || avail.includes('deep'), team: () => n >= 4 && ax.c >= 2 && ax.a >= 2,
-      comeback: () => ctx.favs && ctx.cards.some(c => ctx.favs.has(c.id) && s.seen[c.id] && groupOk(s, c, ctx) && castable(s, c)), rule: () => !s.rule && ax.h >= 2
+      wild: () => avail.length > 2, side: () => ax.a >= 2, secret: () => ax.a >= 1 && ax.h >= 2 && n > 2, compliment: () => n > 2 && ax.d >= 1, hotseat: () => avail.includes('tod') || avail.includes('story'),
+      team: () => n >= 4 && ax.c >= 2 && ax.a >= 2, rule: () => !s.rule && ax.h >= 2
     };
     const opts = forced ? [forced] : shuffle(s, EV.filter(e => can[e]() && e !== s.lastEvType));
     for (const ev of opts) {
       let r = null; const base = { ev, mode: 'event', active: [], map: {}, vars: {}, heat: 1 };
-      if (ev === 'plot') { const cnt = {}; s.hist.forEach(h => { const k = MODES[h.mode] ? famOf(h.mode) : ''; cnt[k] = (cnt[k] || 0) + 1; }); const k = [...new Set(avail.map(famOf))].sort((a, b) => (cnt[a] || 0) - (cnt[b] || 0))[0], m = inFam(s, ctx, avail.filter(x => famOf(x) === k)); r = buildMode(s, ctx, m); if (r) r.ev = 'plot'; }
-      else if (ev === 'reverse') { s.dir *= -1; r = base; }
-      else if (ev === 'double') { const z = drawFrom(!avail.includes('tod') ? 'story' : avail.includes('story') ? pick(s, ['story', 'truth']) : 'truth', null, 1)[0]; if (z) { const c = ctx.byId(z.card), L = P.filter(p => !z.active.includes(p.id) && !Object.values(z.map).includes(p.id) && allows(p, c, true)); if (L.length) { const b = fairest(s, L); z.active.push(b.id); mark(s, c.id); charge(s, z.active); r = { ...base, ...z, mode: c.mode, choice: c.deck, heat: heat(c) }; } } }
-      else if (ev === 'wild') { const p = fairest(s, P); charge(s, [p.id], .5); r = { ...base, active: [p.id], options: shuffle(s, [...new Set(avail.map(famOf))]).slice(0, 6).map(k => pick(s, avail.filter(m => famOf(m) === k))) }; }
-      else if (ev === 'side' || ev === 'secret') { const L = P.filter(p => p.physical !== false); if (L.length) { const p = fairest(s, L), i = evi(s, E[ev]); charge(s, [p.id]); r = { ...base, active: [p.id], i }; if (ev === 'secret') s.missions.push({ p: p.id, i, done: false }); } }
-      else if (ev === 'gvote') { r = buildMode(s, ctx, 'who'); if (r) { r.ev = 'gvote'; r.vote = true; } }
-      else if (ev === 'flash') { const p = fairest(s, P), q = drawFrom('yesno', null, 3); if (q.length === 3) { q.forEach(x => mark(s, x.card)); charge(s, [p.id]); q.forEach(x => { if (Object.values(x.map).includes(p.id)) { const o = P.filter(z => z.id !== p.id && Object.keys(x.map).every(l => allows(z, ctx.byId(x.card), false))); if (o.length) x.map.A = pick(s, o).id; } }); r = { ...base, active: [p.id], multi: q }; } }
+      if (ev === 'wild') { const p = fairest(s, P); charge(s, [p.id], .5); r = { ...base, active: [p.id], options: shuffle(s, avail).slice(0, 6) }; }
+      else if (ev === 'side') { if (P.every(p => p.physical !== false)) r = { ...base, i: evi(s, E.side) }; } /* un défi pour toute la table */
+      else if (ev === 'secret') { const L = P.filter(p => p.physical !== false); if (L.length) { const p = fairest(s, L), i = evi(s, E.secret); charge(s, [p.id]); r = { ...base, active: [p.id], i }; s.missions.push({ p: p.id, i, done: false }); } }
       else if (ev === 'compliment') { const i = evi(s, E.compliment), a = fairest(s, P), b = pick(s, P.filter(p => p !== a)); charge(s, [a.id]); r = { ...base, active: i === 3 ? [a.id, b.id] : [a.id], map: { A: a.id, B: b.id }, i }; }
-      else if (ev === 'lore') { r = buildMode(s, ctx, 'story'); if (r) r.ev = 'lore'; }
       else if (ev === 'hotseat') { const p = fairest(s, P), q = drawFrom('truth', p.id, 3); if (q.length === 3) { q.forEach(x => mark(s, x.card)); charge(s, [p.id], 1.5); r = { ...base, active: [p.id], multi: q }; } }
       else if (ev === 'team') { const o = shuffle(s, P.map(p => p.id)), h = Math.ceil(o.length / 2), i = evi(s, E.team); r = { ...base, teams: [o.slice(0, h), o.slice(h)], i, vars: { OBJECT: ri(s, C.VARS.OBJECT.length), LOCATION: ri(s, C.VARS.LOCATION.length) } }; }
-      else if (ev === 'comeback') { const cs = ctx.cards.filter(c => ctx.favs.has(c.id) && s.seen[c.id] && groupOk(s, c, ctx) && castable(s, c)); if (cs.length) { const c = pick(s, cs), z = castCard(s, c); if (z) { charge(s, z.active); r = { ...base, ...z, mode: c.mode, heat: heat(c), order: c.deck === 'rank' ? (c.itemsFr[0] === '@players' ? shuffle(s, P.map(p => p.id)).slice(0, 6) : shuffle(s, c.itemsFr.map((_, i) => i))) : undefined }; if (c.mode === 'tod') r.choice = c.deck; if (c.mode === 'bottle' || c.mode === 'court') r = null; } } }
       else if (ev === 'rule') { const i = evi(s, E.rule); s.rule = { i, until: s.n + 7 }; r = { ...base, i }; }
       if (r) return r;
     }
@@ -239,7 +210,7 @@
 
   /* ——— avancer / reculer ——— */
   /* de temps en temps, le vote montre qui a choisi quoi : tiré ici pour être le même sur tous les téléphones, et annoncé avant de voter */
-  const NAMED = ['point', 'who', 'wyr', 'never', 'flag', 'yesno', 'hot', 'duel', 'clash', 'court', 'lie', 'impostor'];
+  const NAMED = ['point', 'wyr', 'never', 'clash', 'impostor'];
   function push(s, inst) {
     if (NAMED.includes(inst.mode)) { const l = s.hist.filter(x => NAMED.includes(x.mode)).slice(-3); if ((l.length === 3 && !l.some(x => x.show)) || (!(l.length && l[l.length - 1].show && l.length > 1 && l[l.length - 2].show) && rnd(s) < .35)) inst.show = 1; }
     inst.k = ++s.k; s.n++; s.hist.push(inst); s.idx = s.hist.length - 1;
@@ -292,7 +263,7 @@
       if (tot >= 3 && rows[0][1] > 1 && (!rows[1] || rows[1][1] < rows[0][1]) && s.names[rows[0][0]]) { const v = rows[0][1] / tot + rows[0][1] / 100; if (!S.big || v >= S.big.v) S.big = { v, a: rows[0][0], n: rows[0][1], t: tot, ...snap() }; }
       return;
     }
-    if (!['wyr', 'yesno', 'flag', 'never'].includes(o.deck)) return;
+    if (!['wyr', 'yesno', 'flag', 'hot', 'price', 'never'].includes(o.deck)) return;
     if (tot >= 4 && rows.length > 1) { const a = rows[0][1], b = rows[1][1], v = b / tot + tot / 1000; if (b / tot >= .4 && (!S.split || v >= S.split.v)) S.split = { v, n: a, t: b, ...snap() }; }
     if (!o.votes) return; const V = Object.entries(o.votes).filter(x => x[1] != null && s.names[x[0]]); if (V.length < 2) return;
     V.forEach(([id, x]) => { if (V.length > 2 && n[x] === 1) me(id).alone++; if (o.deck === 'never') { if (x === '1') me(id).done++; else me(id).never++; } });

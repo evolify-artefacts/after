@@ -4,101 +4,63 @@
   const AXES = ['h', 's', 'p', 'g', 'd', 'a', 'c'];
   const THEMES = ['ex', 'am', 'se', 'ar', 'fa', 'tr', 'ph', 're', 'sc', 'em'];
 
-  /* cast : solo = une personne répond · pair = deux joueurs · self = {A} est la personne visée · group = toute la table */
+  /* Un jeu = un seul geste, du début à la fin, et une seule règle (rules.js). Un jeu peut piocher dans plusieurs paquets,
+     à condition que toutes leurs cartes se jouent exactement de la même façon.
+     cast : solo = une personne · pair = deux joueurs · group = toute la table (un paquet peut avoir le sien, voir DECKS) */
   const MODES = {
-    tod: { col: '#FF91B6', min: 2, cast: 'solo', decks: ['truth', 'action'], w: 1.3, name: ['Action ou Vérité', 'Truth or Dare'], desc: ['Choisis ton camp. Ou laisse faire le hasard.', 'Pick a side. Or let fate do it.'] },
-    coin: { col: '#FFD568', min: 3, cast: 'solo', all: 1, decks: ['coin'], w: 1.1, name: ['Le jeu de la pièce', 'The coin game'], desc: ['Question secrète, réponse à voix haute, pile ou face.', 'Secret question, spoken answer, heads or tails.'] },
-    bottle: { col: '#8BE1C5', min: 2, cast: 'pair', decks: ['bottle', 'truth', 'action', 'story', 'duel'], w: .8, name: ['La bouteille', 'Spin the bottle'], desc: ['Elle tourne, elle choisit. Sans contact.', 'It spins, it picks. No contact.'] },
-    wyr: { col: '#758BFF', min: 2, cast: 'group', decks: ['wyr'], w: 1, name: ['Tu préfères ?', 'Would you rather'], desc: ['Deux options. Aucune bonne.', 'Two options. Neither is good.'] },
-    who: { col: '#D5F875', min: 3, cast: 'group', decks: ['who'], w: 1.2, name: ['Qui pourrait ?', 'Who could?'], desc: ['Tout le monde pointe quelqu’un à 3.', 'Everyone points at someone on 3.'] },
-    price: { col: '#8BE1C5', min: 2, cast: 'group', decks: ['price'], w: .9, name: ['Pour combien ?', 'How much?'], desc: ['Chacun son prix, révélé ensemble.', 'Everyone has a price. Reveal together.'] },
-    never: { col: '#FF926B', min: 2, cast: 'group', decks: ['never'], w: 1, name: ['Je n’ai jamais', 'Never have I ever'], desc: ['Doigt levé si tu l’as fait.', 'Hand up if you have.'] },
-    lie: { col: '#BEA1FF', min: 2, cast: 'solo', decks: ['lie'], w: .5, name: ['Trois vérités, un mensonge', 'Three truths, one lie'], desc: ['Qui ment le mieux ici ?', 'Who’s the best liar here?'] },
-    duel: { col: '#FF926B', min: 2, cast: 'pair', decks: ['duel'], w: 1, name: ['Duel', 'Duel'], desc: ['Deux joueurs, un seul gagnant.', 'Two players, one winner.'] },
-    flag: { col: '#FF91B6', min: 2, cast: 'group', decks: ['flag'], w: 1, name: ['Red flag / Green flag', 'Red flag / Green flag'], desc: ['Vert, beige, rouge. Défends-toi.', 'Green, beige, red. Defend yourself.'] },
-    rank: { col: '#758BFF', min: 2, cast: 'solo', decks: ['rank'], w: .8, name: ['Classements', 'Rankings'], desc: ['Tout se classe, parfois à l’aveugle.', 'Everything gets ranked, sometimes blind.'] },
-    story: { col: '#FFD568', min: 2, cast: 'solo', decks: ['story'], w: 1, name: ['Les dossiers', 'The files'], desc: ['Des histoires vraies, malheureusement.', 'True stories, unfortunately.'] },
-    dark: { col: '#FF91B6', min: 2, cast: 'solo', decks: ['dark'], w: 1, name: ['Sous la couette', 'Under the covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
-    five: { col: '#D5F875', min: 2, cast: 'solo', decks: ['five'], w: .9, name: ['5 secondes', '5 seconds'], desc: ['Trois réponses. Cinq secondes. Panique.', 'Three answers. Five seconds. Panic.'] },
-    impostor: { col: '#BEA1FF', min: 3, cast: 'group', decks: [], w: .45, name: ['L’imposteur', 'The impostor'], desc: ['Une personne n’a pas le même mot.', 'One of you has a different word.'] },
-    court: { col: '#FFD568', min: 3, cast: 'self', decks: ['court'], w: .5, name: ['Le tribunal', 'The court'], desc: ['Accusation absurde, verdict du groupe.', 'Absurd charges, the group decides.'] },
-    deep: { col: '#758BFF', min: 2, cast: 'solo', decks: ['deep'], w: .8, name: ['Deep Talk', 'Deep Talk'], desc: ['Pour apprendre quelque chose de vrai.', 'To learn something true.'] },
-    chaos: { col: '#D5F875', min: 2, cast: 'group', decks: [], w: 0, name: ['Chaos Mix', 'Chaos Mix'], desc: ['Tous les modes, et plus d’événements.', 'Every mode, plus more events.'] },
-    hot: { col: '#FF926B', min: 2, cast: 'group', decks: ['hot'], w: .8, bonus: 1, name: ['Hot Takes', 'Hot Takes'], desc: ['D’accord ? De 1 à 10.', 'Agree? From 1 to 10.'] },
-    yesno: { col: '#8BE1C5', min: 2, cast: 'group', decks: ['yesno'], w: .8, bonus: 1, name: ['Sans débattre', 'No debate'], desc: ['Oui ou non. Aucun contexte autorisé.', 'Yes or no. No context allowed.'] },
-    clash: { col: '#FF926B', min: 3, cast: 'pair', decks: ['clash'], w: 1.1, bonus: 1, name: ['Le clash', 'The clash'], desc: ['20 secondes chacun, la table tranche.', '20 seconds each, the table decides.'] },
-    point: { col: '#FF926B', min: 3, cast: 'group', decks: ['point'], w: 1.8, bonus: 1, name: ['À 3, on pointe !', 'Point on three!'], desc: ['« La personne qui a déjà… » 3, 2, 1 : tout le monde pointe.', '“Who has already…” 3, 2, 1: everyone points.'] },
-    move: { col: '#8BE1C5', min: 3, cast: 'group', decks: ['move'], w: 1.4, bonus: 1, name: ['Bouge !', 'Move!'], desc: ['Lève-toi si… Change de place si… Tout se voit.', 'Stand up if… Swap seats if… Everyone sees.'] },
-    anon: { col: '#BEA1FF', min: 3, cast: 'group', decks: ['anon'], w: 1.2, bonus: 1, name: ['Qui a écrit ça ?', 'Who wrote that?'], desc: ['Confessions anonymes. Trouvez l’auteur.', 'Anonymous confessions. Find the author.'] },
-    fill: { col: '#D5F875', min: 3, cast: 'group', decks: ['fill'], w: 1.6, bonus: 1, name: ['La phrase à trou', 'Fill in the blank'], desc: ['Chacun écrit la fin, la table élit la meilleure.', 'Everyone writes the ending, the table picks the best.'] },
-    judge: { col: '#FFD568', min: 3, cast: 'self', all: 1, decks: ['judge'], w: 1.3, bonus: 1, name: ['Le chouchou', 'The favourite'], desc: ['On écrit tous sur toi. Tu choisis la meilleure.', 'We all write about you. You pick the best.'] },
-    bazar: { col: '#FF926B', min: 3, cast: 'group', decks: ['bazar'], w: 1.3, bonus: 1, name: ['Le grand bazar', 'Total mayhem'], desc: ['Cartes express. Ça tombe, et ça fait des gages.', 'Quick-fire cards. Someone’s taking a forfeit.'] },
-    guess: { col: '#BEA1FF', min: 3, cast: 'self', decks: ['guess'], w: .5, bonus: 1, name: ['Devine ma réponse', 'Guess my answer'], desc: ['Qui te connaît vraiment ?', 'Who really knows you?'] }
+    point: { k: 'pointe', col: '#FF926B', min: 3, cast: 'group', decks: ['point', 'who'], w: 1.8, name: ['On se désigne', 'Point the finger'], desc: ['3, 2, 1, tout le monde pointe quelqu’un.', '3, 2, 1, everyone points at someone.'] },
+    tod: { k: 'verite', col: '#FF91B6', min: 2, cast: 'solo', decks: ['truth', 'action', 'bottle'], w: 1.6, name: ['Action ou Vérité', 'Truth or Dare'], desc: ['La bouteille tourne, elle désigne, tu choisis.', 'The bottle spins, it picks, you choose.'] },
+    never: { k: 'jamais', col: '#8BE1C5', min: 2, cast: 'group', decks: ['never'], w: 1.3, name: ['Je n’ai jamais', 'Never have I ever'], desc: ['Doigt levé si tu l’as fait.', 'Hand up if you have.'] },
+    wyr: { k: 'camp', col: '#758BFF', min: 2, cast: 'group', decks: ['wyr', 'yesno', 'flag', 'hot', 'price'], w: 1.7, name: ['Choisis ton camp', 'Pick a side'], desc: ['Tout le monde vote. Le petit camp se défend.', 'Everyone votes. The smaller side defends itself.'] },
+    coin: { k: 'piece', col: '#FFD568', min: 3, cast: 'solo', all: 1, decks: ['coin'], w: 1.2, name: ['La pièce', 'The coin'], desc: ['Question secrète, un prénom, pile ou face.', 'Secret question, one name, heads or tails.'] },
+    clash: { k: 'ring', col: '#FF926B', min: 3, cast: 'pair', decks: ['clash', 'duel', 'court'], w: 1.4, name: ['Le ring', 'The ring'], desc: ['20 secondes chacun, la table tranche.', '20 seconds each, the table decides.'] },
+    fill: { k: 'plume', col: '#BEA1FF', min: 3, cast: 'group', decks: ['fill', 'judge', 'anon', 'guess'], w: 1.4, name: ['Écrit en secret', 'Written in secret'], desc: ['Tout le monde écrit, on vote, on démasque.', 'Everyone writes, we vote, then we unmask.'] },
+    bazar: { k: 'bazar', col: '#D5F875', min: 3, cast: 'group', decks: ['bazar', 'move', 'five'], w: 1.6, name: ['Le grand bazar', 'Total mayhem'], desc: ['On fait ce que dit la carte. Qui rate prend un gage.', 'Do what the card says. Fail and take a forfeit.'] },
+    impostor: { k: 'bluff', col: '#8BE1C5', min: 3, cast: 'group', decks: [], w: .7, name: ['L’imposteur', 'The impostor'], desc: ['Une personne n’a pas le même mot.', 'One of you has a different word.'] },
+    story: { k: 'dossiers', col: '#FF926B', min: 2, cast: 'solo', decks: ['story', 'deep'], w: 1, name: ['Les dossiers', 'The files'], desc: ['Des histoires vraies, malheureusement.', 'True stories, unfortunately.'] },
+    dark: { k: 'couette', col: '#FF91B6', min: 2, cast: 'solo', decks: ['dark'], w: 1, name: ['Sous la couette', 'Under the covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
+    chaos: { k: 'chaos', col: '#D5F875', min: 2, cast: 'group', decks: [], w: 0, name: ['Chaos Mix', 'Chaos Mix'], desc: ['Tous les jeux, et plus d’événements.', 'Every game, plus more events.'] }
   };
-  const DECK_MODE = { truth: 'tod', action: 'tod' };
-  const QUOTAS = { truth: 60, action: 50, coin: 40, wyr: 45, who: 60, price: 30, never: 60, lie: 20, duel: 20, flag: 40, rank: 15, story: 30, dark: 80, five: 25, court: 12, deep: 18 };
-
-  /* consignes par paquet : [fr, en] ; durée indicative en secondes ; interaction attendue */
-  /* ——— les familles : une famille = un seul jeu, un nom, une couleur, un paquet. « x » : la variante, une carte sur cinq au plus ——— */
-  const GROUPS = [
-    { k: 'pointe', mk: 'point', x: 'coin', col: '#FF926B', m: ['point', 'who', 'coin'], name: ['On se désigne', 'Point the finger'], desc: ['3, 2, 1, tout le monde pointe quelqu’un.', '3, 2, 1, everyone points at someone.'] },
-    { k: 'verite', mk: 'tod', x: 'bottle', col: '#FF91B6', m: ['tod', 'bottle'], name: ['Action ou Vérité', 'Truth or Dare'], desc: ['Chacun son tour, ou à la bouteille.', 'Take turns, or let the bottle pick.'] },
-    { k: 'jamais', mk: 'never', x: 'move', col: '#8BE1C5', m: ['never', 'move'], name: ['Je n’ai jamais', 'Never have I ever'], desc: ['Un doigt levé, une chaise qui bouge : tout se voit.', 'A raised finger, a chair that moves: it all shows.'] },
-    { k: 'camp', mk: 'wyr', x: 'price', col: '#758BFF', m: ['wyr', 'yesno', 'flag', 'hot', 'price'], name: ['Choisis ton camp', 'Pick a side'], desc: ['Dilemmes, oui ou non, red flags, pour combien.', 'Dilemmas, yes or no, red flags, how much.'] },
-    { k: 'couette', mk: 'dark', col: '#FF91B6', m: ['dark'], name: ['Sous la couette', 'Under the covers'], desc: ['Désir, fantasmes, aveux. Passer est gratuit.', 'Desire, fantasies, confessions. Skipping is free.'] },
-    { k: 'ring', mk: 'clash', x: 'court', col: '#FFD568', m: ['clash', 'duel', 'court'], name: ['Le ring', 'The ring'], desc: ['Deux joueurs s’affrontent, la table tranche.', 'Two players face off, the table decides.'] },
-    { k: 'plume', mk: 'anon', x: 'guess', col: '#BEA1FF', m: ['anon', 'fill', 'judge', 'guess'], name: ['Écrit en secret', 'Written in secret'], desc: ['Chacun écrit, on lit tout, on démasque.', 'Everyone writes, we read it all, then unmask.'] },
-    { k: 'bazar', mk: 'bazar', x: 'rank', col: '#D5F875', m: ['bazar', 'five', 'rank'], name: ['Le grand bazar', 'Total mayhem'], desc: ['Vite, on répond, on classe, on prend un gage.', 'Quick answers, rankings and forfeits.'] },
-    { k: 'dossiers', mk: 'story', col: '#FF926B', m: ['story', 'deep'], name: ['Les dossiers', 'The files'], desc: ['Histoires vraies et questions qui comptent.', 'True stories and questions that matter.'] },
-    { k: 'bluff', mk: 'impostor', col: '#8BE1C5', m: ['impostor', 'lie'], name: ['Les menteurs', 'The liars'], desc: ['Un imposteur, un mensonge : à vous de trouver.', 'An impostor, a lie: find them.'] }
-  ];
-  /* chaque mécanique porte le nom et la couleur de son jeu ; « one » garde le nom de la mécanique pour les cartes perso */
-  GROUPS.forEach(g => g.m.forEach(m => { const o = MODES[m]; o.fam = g.k; o.one = o.name; o.name = g.name; o.desc = g.desc; o.col = g.col; }));
+  const DECK_MODE = {}; for (const m in MODES) MODES[m].decks.forEach(d => { DECK_MODE[d] = m; });
+  /* la liste montrée aux joueurs, dans l'ordre */
+  const GROUPS = Object.keys(MODES).filter(m => m !== 'chaos').map(m => { const o = MODES[m]; o.fam = o.k; return { k: o.k, mk: m, m: [m], col: o.col, name: o.name, desc: o.desc }; });
   MODES.chaos.fam = 'chaos';
+  /* anciens noms de jeux (parties enregistrées, liens du widget, cartes perso) vers le jeu d'aujourd'hui */
+  const ALIAS = { rank: 'wyr', lie: 'impostor' };
+  const modeOf = k => MODES[k] ? k : DECK_MODE[k] || ALIAS[k] || (GROUPS.find(g => g.k === k) || {}).mk || null;
+  const QUOTAS = { truth: 60, action: 50, bottle: 25, coin: 40, wyr: 45, yesno: 40, flag: 40, hot: 40, price: 25, who: 60, point: 60, never: 60, story: 30, deep: 18, dark: 60, clash: 50, duel: 15, court: 15, fill: 60, judge: 40, anon: 35, guess: 5, bazar: 45, move: 25, five: 25 };
 
+  /* consignes par paquet : [fr, en] ; durée indicative en secondes ; interaction attendue ; nom pour les cartes perso.
+     Dans un même jeu, toutes les consignes disent le même geste. */
+  const VOTE1 = ['Une réponse par personne, en même temps.', 'One answer each, all at once.'], ECRIT = ['Tout le monde écrit en secret, puis on vote.', 'Everyone writes in secret, then we vote.'], RING = ['20 secondes chacun, sans se couper la parole.', '20 seconds each, no interrupting.'], POINTE = ['3, 2, 1 : pointez tous quelqu’un en même temps.', '3, 2, 1: everyone points at the same time.'];
   const DECKS = {
-    truth: { inst: ['Réponds à voix haute.', 'Answer out loud.'], dur: 60, act: 'answer' },
-    action: { inst: ['Le groupe juge la performance.', 'The group judges the performance.'], dur: 60, act: 'perform' },
-    coin: { inst: ['Réponds par le prénom de quelqu’un, à voix haute.', 'Answer with someone’s name, out loud.'], dur: 75, act: 'coin' },
-    wyr: { inst: ['Un vote chacun. Touchez votre camp.', 'One vote each. Tap your side.'], dur: 60, act: 'ab' },
-    point: { inst: ['3, 2, 1 : pointez tous quelqu’un en même temps.', '3, 2, 1: everyone points at the same time.'], dur: 40, act: 'player' },
-    move: { inst: ['Tout le monde bouge en même temps. On ne ment pas, on regarde autour de soi.', 'Everybody moves at once. No lying. Have a good look around.'], dur: 45, act: 'talk' },
-    who: { inst: ['À 3, tout le monde pointe quelqu’un.', 'On 3, everyone points at someone.'], dur: 40, act: 'player' },
-    price: { inst: ['Chacun annonce son montant. Argent fictif, honnêteté réelle.', 'Everyone names a price. Fake money, real honesty.'], dur: 60, act: 'amount' },
-    never: { inst: ['Doigt levé si tu l’as déjà fait.', 'Hand up if you have.'], dur: 40, act: 'never' },
-    lie: { inst: ['Énonce quatre affirmations. Une seule est fausse.', 'Make four statements. Only one is false.'], dur: 180, act: 'lie' },
-    duel: { inst: ['Une minute, puis le groupe vote.', 'One minute, then the group votes.'], dur: 90, act: 'duel' },
-    flag: { inst: ['Une réponse par personne. Défendez-la.', 'One answer each. Defend it.'], dur: 50, act: 'flag' },
-    rank: { inst: ['Glisse les éléments ou utilise les flèches.', 'Drag the items or use the arrows.'], dur: 90, act: 'rank' },
-    story: { inst: ['Prends ton temps, les détails comptent.', 'Take your time, details matter.'], dur: 120, act: 'answer' },
-    dark: { inst: ['Réponds seulement si tu en as envie.', 'Only answer if you feel like it.'], dur: 75, act: 'answer' },
-    five: { inst: ['Trois réponses avant la fin du chrono.', 'Three answers before time runs out.'], dur: 20, act: 'timer' },
-    court: { inst: ['Accusation, défense, puis verdict.', 'Prosecution, defence, then a verdict.'], dur: 180, act: 'court' },
-    deep: { inst: ['Écoutez jusqu’au bout.', 'Listen all the way through.'], dur: 120, act: 'answer' },
-    hot: { inst: ['1 = pas du tout d’accord, 10 = évidemment.', '1 = no way, 10 = obviously.'], dur: 60, act: 'scale' },
-    yesno: { inst: ['Tout le monde répond en même temps. Interdit de se justifier.', 'Everyone answers at once. No explaining.'], dur: 25, act: 'yesno' },
-    guess: { inst: ['Réponse secrète, puis chacun tente de deviner.', 'Secret answer, then everyone guesses.'], dur: 120, act: 'guess' },
-    clash: { inst: ['20 secondes chacun. Interdit d’interrompre, autorisé de soupirer.', '20 seconds each. No interrupting, sighing allowed.'], dur: 90, act: 'clash' },
-    anon: { inst: ['Chacun écrit en secret. Ensuite, on cherche qui.', 'Everyone writes in secret. Then we work out who.'], dur: 180, act: 'anon' },
-    fill: { inst: ['Écrivez la suite en secret. Ensuite, on vote pour la meilleure.', 'Write the ending in secret. Then vote for the best.'], dur: 120, act: 'fill' },
-    judge: { inst: ['Tout le monde écrit une réponse, sauf la personne visée. C’est elle qui choisit la meilleure.', 'Everyone writes an answer except the person it’s about. They pick the best one.'], dur: 120, act: 'judge' },
-    bazar: { inst: ['Lisez, faites, assumez. Un gage peut toujours se refuser.', 'Read it, do it, own it. You can always refuse a forfeit.'], dur: 45, act: 'gage' },
-    bottle: { inst: ['Avec des mots, uniquement.', 'Words only.'], dur: 60, act: 'answer' }
+    point: { inst: POINTE, dur: 40, act: 'player', nom: ['La personne qui…', 'The person who…'] },
+    who: { inst: POINTE, dur: 40, act: 'player' },
+    truth: { inst: ['Réponds à voix haute.', 'Answer out loud.'], dur: 60, act: 'answer', nom: ['Vérité', 'Truth'] },
+    action: { inst: ['Fais-le maintenant, devant tout le monde.', 'Do it now, in front of everyone.'], dur: 60, act: 'perform', nom: ['Action', 'Dare'] },
+    bottle: { cast: 'pair', inst: ['Fais-le maintenant, devant tout le monde.', 'Do it now, in front of everyone.'], dur: 60, act: 'perform' },
+    never: { inst: ['Doigt levé si tu l’as déjà fait.', 'Hand up if you have.'], dur: 40, act: 'never', nom: ['Je n’ai jamais', 'Never have I ever'] },
+    wyr: { inst: VOTE1, dur: 60, act: 'ab', nom: ['Dilemme', 'Dilemma'] },
+    yesno: { inst: VOTE1, dur: 40, act: 'yesno', nom: ['Oui ou non', 'Yes or no'] },
+    flag: { inst: VOTE1, dur: 50, act: 'flag', nom: ['Red flag', 'Red flag'] },
+    hot: { inst: VOTE1, dur: 50, act: 'agree', nom: ['D’accord ou pas', 'Agree or not'] },
+    price: { inst: VOTE1, dur: 50, act: 'price', nom: ['Pour combien', 'How much'] },
+    coin: { inst: ['Réponds par le prénom de quelqu’un, à voix haute.', 'Answer with someone’s name, out loud.'], dur: 75, act: 'coin', nom: ['La pièce', 'The coin'] },
+    clash: { inst: RING, dur: 90, act: 'clash', nom: ['Le ring', 'The ring'] },
+    duel: { inst: RING, dur: 90, act: 'clash' },
+    court: { inst: RING, dur: 90, act: 'clash' },
+    fill: { inst: ECRIT, dur: 150, act: 'fill', nom: ['Phrase à finir', 'Finish the line'] },
+    judge: { inst: ECRIT, dur: 150, act: 'fill' },
+    anon: { inst: ECRIT, dur: 150, act: 'fill', nom: ['Confession', 'Confession'] },
+    guess: { inst: ECRIT, dur: 150, act: 'fill' },
+    bazar: { inst: ['On fait tout de suite ce que dit la carte.', 'Do what the card says, right away.'], dur: 45, act: 'gage', nom: ['Le grand bazar', 'Total mayhem'] },
+    move: { inst: ['Tout le monde bouge en même temps.', 'Everybody moves at once.'], dur: 45, act: 'gage' },
+    five: { cast: 'solo', w: .6, inst: ['Trois réponses avant la fin du chrono.', 'Three answers before time runs out.'], dur: 20, act: 'timer', nom: ['5 secondes', '5 seconds'] },
+    story: { inst: ['Prends ton temps, les détails comptent.', 'Take your time, details matter.'], dur: 120, act: 'answer', nom: ['Les dossiers', 'The files'] },
+    deep: { inst: ['Prends ton temps, les détails comptent.', 'Take your time, details matter.'], dur: 120, act: 'answer' },
+    dark: { inst: ['Réponds seulement si tu en as envie.', 'Only answer if you feel like it.'], dur: 75, act: 'answer', nom: ['Sous la couette', 'Under the covers'] }
   };
-  const FOLLOW = {
-    point: [['La personne désignée répond : vrai ou faux ?', 'The chosen one answers: true or false?'], ['Chacun dit pourquoi, en une phrase.', 'Everyone says why, in one sentence.'], ['La personne désignée relance : qui pointe-t-elle, elle ?', 'The chosen one points back: who’s their pick?']],
-    move: [['La personne qui a bougé en premier raconte.', 'Whoever moved first tells the story.'], ['Quelqu’un a menti. Désignez qui.', 'Somebody lied. Point at them.'], ['La personne qui a hésité s’explique.', 'Whoever hesitated explains.']],
-    truth: [['Et si on demandait à quelqu’un d’autre ici, la réponse serait la même ?', 'Would anyone else here give the same answer about you?'], ['Quel détail viens-tu de passer sous silence ?', 'What detail did you just skip?'], ['Tu le referais ?', 'Would you do it again?']],
-    story: [['Qui d’autre était là, et que raconterait cette personne ?', 'Who else was there, and what would they say?'], ['À quel moment as-tu compris que ça partait mal ?', 'When did you realise it was going wrong?'], ['Quelle est la partie que tu racontes rarement ?', 'Which part do you usually leave out?']],
-    deep: [['Depuis quand penses-tu ça ?', 'How long have you felt that way?'], ['Qui d’autre le sait ?', 'Who else knows?'], ['Quelqu’un ici a vécu la même chose ?', 'Has anyone here been through the same?']],
-    dark: [['Et aujourd’hui, tu répondrais pareil ?', 'Would you say the same today?'], ['Leçon retenue, ou pas du tout ?', 'Lesson learned, or not at all?']],
-    never: [['Une anecdote ? Facultative, mais attendue.', 'Got a story? Optional, but expected.']],
-    hot: [['La personne la plus isolée prend la parole.', 'Whoever’s most alone in their score takes the floor.']],
-    flag: [['Quelqu’un ici fait exactement ça. Qui ?', 'Someone here does exactly this. Who?']]
-  };
-
-  /* les relances en plus, voir cards-27.js */
-  for (const k in window.AFTER_FOLLOW || {}) FOLLOW[k] = (FOLLOW[k] || []).concat(window.AFTER_FOLLOW[k]);
+  const FOLLOW = window.AFTER_FOLLOW || {}; /* suites.js */
 
   /* ——— Listes typées : chaque valeur entre dans la phrase sans accord à recalculer ——— */
   const V = s => s.trim().split('\n').map(l => l.split('|'));
@@ -282,22 +244,21 @@ une réunion sans raison|a meeting with no purpose`)
   const isClean = t => !CRUDE.test(t);
   /* normalise une ligne ou une carte perso vers le modèle complet */
   function makeCard(o) {
-    const deck = o.deck, d = DECKS[deck], mode = o.mode || DECK_MODE[deck] || deck, cast = MODES[mode].cast;
+    const deck = o.deck, d = DECKS[deck], mode = DECK_MODE[deck], cast = d.cast || MODES[mode].cast;
     const src = o.fr + ' ' + (o.en || o.fr);
     const tk = tokens(src);
     const ax = o.ax, th = o.themes || [], need = { f: th.includes('gf') ? 2 : tk.letters.includes('F') ? 1 : 0, m: th.includes('gm') ? 2 : tk.letters.includes('M') ? 1 : 0 };
-    const activeN = cast === 'solo' ? 1 : cast === 'self' ? 1 : cast === 'pair' ? (deck === 'bottle' ? 2 : 2) : 0;
+    const activeN = cast === 'solo' ? 1 : cast === 'pair' ? 2 : 0;
     const extra = cast === 'solo' || cast === 'group' ? tk.letters.length : Math.max(0, tk.letters.length - activeN);
     const flirt = o.variant === 'flirt' || o.id === 'c45';
-    const playersItems = !!(o.itemsFr && o.itemsFr[0] === '@players');
     return {
-      id: o.id, deck, mode, fr: o.fr, en: o.en || o.fr, instFr: d.inst[0], instEn: d.inst[1],
-      activeN, extra, minPlayers: Math.max(MODES[mode].min, activeN + extra, playersItems ? 3 : 2),
+      id: o.id, deck, mode, cast, fr: o.fr, en: o.en || o.fr, instFr: d.inst[0], instEn: d.inst[1],
+      activeN, extra, minPlayers: Math.max(MODES[mode].min, activeN + extra, 2),
       ax, themes: th.filter(x => x !== 'gf' && x !== 'gm' && x !== 'wk'), work: th.includes('wk'), clean: ax.s === 0 && ax.p <= 3 && ax.g <= 3 && !flirt && !['se', 'ex', 'am'].some(x => th.includes(x)) && !CRUDE.test(o.fr), need: need.f || need.m ? need : null, letters: tk.letters, vars: tk.vars,
       constraints: { castDistinct: true, everyoneMustAllow: cast === 'group' || !!MODES[mode].all, needsPlayers: activeN + extra },
       interaction: d.act, duration: d.dur, followups: FOLLOW[deck] || [],
       consent: flirt ? 'flirt' : ax.s >= 3 ? 'dark' : ax.s >= 1 ? 'intimate' : ax.a >= 3 ? 'physical' : 'none',
-      flirt, weight: o.weight || 1, variant: o.variant || null, itemsFr: o.itemsFr || null, itemsEn: o.itemsEn || null, blind: !!o.blind,
+      flirt, weight: o.weight || d.w || 1, variant: o.variant || null,
       custom: !!o.custom, pack: o.pack || null, proc: !!o.proc
     };
   }
@@ -306,13 +267,11 @@ une réunion sans raison|a meeting with no purpose`)
   function build() {
     const cards = [];
     for (const key in window.AFTER_RAW) {
-      const deck = key.replace(/^x\d+_/, ''); /* x3_dark : paquet complémentaire du paquet dark */
+      const deck = key; if (!DECKS[deck]) continue;
       for (const line of window.AFTER_RAW[key].trim().split('\n')) {
         if (!line) continue; const f = line.split('|');
         const o = { id: f[0], deck, fr: f[1], en: f[2], ax: parseAx(f[3]), themes: (f[4] || '').split(',').filter(Boolean) };
-        if (deck === 'rank') { o.itemsFr = f[5].split(';'); o.itemsEn = f[6].split(';'); o.blind = f[7] === 'blind'; }
         if (deck === 'bottle') o.variant = f[5];
-        if (deck === 'proc') { o.deck = f[5]; o.proc = true; }
         cards.push(makeCard(o));
       }
     }
@@ -379,15 +338,16 @@ une réunion sans raison|a meeting with no purpose`)
     const sets = cards.map(c => new Set(norm(c.fr))), near = [];
     for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) { const a = sets[i], b = sets[j]; if (a.size < 3 || b.size < 3) continue; let n = 0; a.forEach(w => b.has(w) && n++); if (n / (a.size + b.size - n) >= .6) near.push(cards[i].id + '~' + cards[j].id); }
     add('near', !near.length, near.join(' ') || '0');
-    const rk = cards.filter(c => c.deck === 'rank' && !(c.itemsFr && c.itemsEn && c.itemsFr.length === c.itemsEn.length && (c.itemsFr[0] === '@players' || c.itemsFr.length >= 4))); add('rules', !rk.length, rk.map(c => c.id).join(' ') || 'ok');
+    const R = window.AFTER_RULES || {}, rk = Object.keys(MODES).filter(m => !(R[m] && R[m].one.length === 3 && R[m].many.length === 3)); add('rules', !rk.length, rk.join(' ') || Object.keys(MODES).length + ' / ' + Object.keys(MODES).length);
     const fb = Object.keys(MODES).filter(m => m !== 'chaos' && m !== 'impostor' && !MODES[m].decks.some(d => cards.some(c => c.deck === d && !c.vars.length && !c.extra))); add('fallback', !fb.length, fb.join(' ') || 'ok');
     add('words', window.AFTER_WORDS.length >= 100 && window.AFTER_WORDS.every(w => w.fr.length === 2 && w.en.length === 2 && w.fr[0] !== w.fr[1]), window.AFTER_WORDS.length + ' paires');
     return out;
   }
 
   /* ——— packs utilisateur : données seulement, jamais de code ——— */
-  const CUSTOM_DECKS = ['truth', 'action', 'who', 'wyr', 'never', 'price', 'duel', 'flag', 'story', 'deep', 'dark', 'coin', 'hot', 'yesno', 'clash', 'anon', 'fill', 'point', 'move', 'judge', 'bazar'];
+  const CUSTOM_DECKS = Object.keys(DECKS).filter(d => DECKS[d].nom), VIEUX = { who: 'point', duel: 'clash', deep: 'story', move: 'bazar', judge: 'fill' };
   function cleanCustom(o, pack) {
+    if (o && VIEUX[o.deck]) o = { ...o, deck: VIEUX[o.deck] }; /* carte perso d'une ancienne version */
     if (!o || typeof o !== 'object' || !CUSTOM_DECKS.includes(o.deck)) return null;
     const str = x => typeof x === 'string' ? x.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 240) : '';
     const fr = str(o.fr) || str(o.en), en = str(o.en) || fr; if (fr.length < 4) return null;
@@ -409,7 +369,7 @@ une réunion sans raison|a meeting with no purpose`)
   }
   const customCard = o => makeCard(Object.assign({}, o, { custom: true }));
 
-  const api = { GROUPS, isClean, AXES, THEMES, MODES, DECKS, QUOTAS, VARS, CARDS, BY_ID, FOLLOW, CUSTOM_DECKS, tokens, resolve, stats, validate, cleanCustom, parsePack, customCard, nbsp };
+  const api = { GROUPS, DECK_MODE, modeOf, isClean, AXES, THEMES, MODES, DECKS, QUOTAS, VARS, CARDS, BY_ID, FOLLOW, CUSTOM_DECKS, tokens, resolve, stats, validate, cleanCustom, parsePack, customCard, nbsp };
   window.AFTER_CONTENT = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

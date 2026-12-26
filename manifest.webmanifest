@@ -1,7 +1,7 @@
 {
   "name": "AFTER.",
   "short_name": "after.",
-  "description": "Le party game qui réunit dix jeux de soirée et plus de 3 000 cartes.",
+  "description": "Le party game qui réunit onze jeux de soirée et plus de 1 800 cartes.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -36,7 +36,7 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "L’accueil et ses dix jeux"
+      "label": "L’accueil et ses onze jeux"
     },
     {
       "src": "images/ecran-2.png",
@@ -57,7 +57,7 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Le party game qui réunit dix jeux de soirée et plus de 3 000 cartes."
+      "label": "Le party game qui réunit onze jeux de soirée et plus de 1 800 cartes."
     }
   ]
 }

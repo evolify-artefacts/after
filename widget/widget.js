@@ -28,7 +28,7 @@ const { picture, front, places, GROUND } = (() => {
   const art = (() => {
 // after. : the top card of a thick printed deck, shot so close that its colour floods the frame.
 // COMPOSITION: top card tilted, bleeding off the frame; two cards slide out under it as tabs ("Autre carte", "Autre jeu"),
-// more of the fan shows beside them, then the night table, where the 28 creatures lie as a tidy tray of stickers.
+// more of the fan shows beside them, then the night table, where the 12 creatures lie as a tidy tray of stickers.
 // LIGHT: one soft lamp, upper left. Each card drops a tight contact shadow and one wide soft one, down and to the right.
 // LETTERING: black expanded grotesque, tracked tight, stacked solid like a boxing poster, sized to its box word by word.
 // CREATURE: a vinyl sticker, warm-white kiss-cut edge with real thickness, leaning in from the corner, eyeing the question.
@@ -299,13 +299,13 @@ const SET = {
     hero: [280, 76, 55], col: 190, pick: 0 },
   large: { t: 4.6, r: 18, top: [356, 192, -2.6], next: [92, 251, -2], other: [160, 250, -1], fan: [[2, 238, 256, 3], [3, 284, 248, -8], [4, 352, 252, -2]],
     row: 230, words: [18, 101, 15, 68, 54], x: 20, y: 33, w: 300, label: 14, brand: 62, q: [14, 140], max: 31, min: 15, wish: 22, side: [58, 192], beast: [290, 162, .56, -6], pill: [171, 216, 64, 29, -4, 14],
-    hero: [246, 118, 78], col: 140, pick: [12, 260, 45.4, 43.5, 7, 2, .19] },
+    hero: [246, 118, 78], col: 140, pick: [12, 260, 53, 43.5, 6, 2, .195] },
   tall: { t: 5, r: 20, top: [356, 281, -3], next: [96, 344, -2], other: [168, 343, -1], fan: [[2, 246, 350, 3], [3, 290, 340, -8], [4, 352, 344, -2]],
     row: 324, words: [18, 107, 16, 72, 56], x: 20, y: 36, w: 300, label: 15, brand: 68, q: [16, 226], max: 33, min: 18, wish: 24, side: [112, 178], beast: [288, 238, .64, -6], pill: [180, 307, 68, 31, -4, 15],
-    hero: [242, 176, 84], col: 132, pick: [13, 359, 45.2, 46, 7, 4, .19] },
+    hero: [242, 176, 84], col: 132, pick: [13, 359, 79, 61, 4, 3, .27] },
   wide: { t: 5.4, r: 22, top: [388, 288, -3], next: [100, 350, -2], other: [176, 349, -1], fan: [[2, 262, 356, 3], [3, 316, 344, -8], [4, 384, 352, -2]],
     row: 324, words: [22, 114, 17, 74, 56], x: 24, y: 40, w: 330, label: 16, brand: 74, q: [18, 224], max: 72, min: 20, wish: 26, side: [160, 196], beast: [304, 268, .92, -6], pill: [192, 309, 72, 33, -4, 16],
-    hero: [232, 176, 128], col: 136, pick: [406, 17, 64, 65, 5, 5, .27] }
+    hero: [232, 176, 128], col: 136, pick: [406, 17, 106, 81, 3, 4, .35] }
 };
 // The games that this frame's tray holds: all, or a page of them that holds the current one.
 function trayOf(S, d) {
@@ -444,34 +444,18 @@ function places(frame, d) {
 const PLAY = "https://evolify-artefacts.github.io/after/#g-";
 // Chaque jeu : son nom sur la carte, puis ses questions. 64 caractères au plus.
 const GAMES = {
-  point: ["À 3, on pointe", "La personne qui ment le mieux de cette table.", "La personne la plus radine. Pas « économe ». Radine.", "La personne qui a déjà eu un crush ici.", "La personne qui a le pire goût en amour.", "La personne que tu appellerais pour cacher un corps.", "La personne qui divorcera deux fois.", "La personne qui se croit la plus drôle, à tort."],
-  move: ["Bouge !", "Lève-toi si tu as déjà fouillé un téléphone.", "Change de place si ton ex te manque.", "Rangez-vous, de la douche la plus récente à la plus vieille.", "Va derrière la personne que tu suivrais.", "Lève-toi si quelqu’un d’ici t’a énervé ce mois-ci."],
+  point: ["On se désigne", "Qui ment le mieux à cette table ?", "Qui est la personne la plus radine ? Pas « économe ». Radine.", "Qui a déjà eu un crush ici ?", "Qui a le pire goût en amour ?", "Qui appellerais-tu pour cacher un corps ?", "Qui divorcera deux fois ?", "Qui se croit drôle, à tort ?", "Qui dénoncerait tout le groupe pour un sandwich ?"],
   tod: ["Action ou Vérité", "Vérité : que dis-tu de ton voisin en son absence ?", "Action : montre la 7e photo de ta galerie.", "Vérité : quel est ton mensonge en cours ?", "Action : lis ton dernier message à voix haute.", "Vérité : qui ici te manquerait le moins ?", "Action : note les tenues. Interdit de mettre 7."],
-  bazar: ["Le grand bazar", "Le dernier à toucher son nez prend un gage.", "Qui a déjà fouillé un téléphone ? Gage.", "Le premier qui rit prend un gage.", "Chacun donne l’heure sans regarder. Le plus loin : gage.", "Le moins de batterie prend un gage."],
-  judge: ["Le chouchou", "Quel est le surnom de ton voisin quand il n’est pas là ?", "Pour quel crime ton voisin finirait en prison ?", "Quel conseil ne jamais lui demander ?", "Écrivez tous sur une personne. Elle choisit."],
-  who: ["Qui pourrait ?", "Qui pourrait dénoncer tout le groupe pour un sandwich ?", "Qui pourrait recoucher avec son ex ce soir ?", "Qui pourrait rater ton mariage et réclamer du gâteau ?", "Qui pourrait finir dictateur d’un petit pays ?", "Qui pourrait avoir une double vie, là, maintenant ?", "Qui pourrait se faire virer d’un mariage sans invitation ?"],
   never: ["Je n’ai jamais", "Je n’ai jamais eu envie de quelqu’un ici.", "Je n’ai jamais fait pipi chez quelqu’un, sous la douche.", "Je n’ai jamais menti à ce groupe sur ma soirée.", "Je n’ai jamais eu deux dates le même soir.", "Je n’ai jamais retourné mon slip pour gagner un jour.", "Je n’ai jamais fouillé un téléphone en cachette."],
-  dark: ["Sous la couette", "Lumière allumée ou éteinte ? Et la vraie raison ?", "Qui ici ne tiendrait pas une semaine sans ?", "Le meilleur souvenir : c’était où ?", "Dominer, ou négocier d’abord ?", "Ton fantasme, en trois mots maximum."],
-  coin: ["Pile ou face", "Pile : on révèle la question.", "Face : la question reste secrète."],
-  anon: ["Qui a écrit ça ?", "Le mensonge que tu racontes le plus souvent.", "Tu changes tes draps tous les combien ?", "Ce que tu fais vraiment quand tu dis « je bosse ».", "La personne d’ici qui te plaît le plus."],
-  clash: ["Le clash", "Qui de vous deux est le pire coloc ? 20 secondes.", "Qui ment le plus en amour ? 20 secondes.", "Vacances avec l’autre : rédigez l’avis à une étoile.", "Un seul nom reste sur le bail. Plaidez."],
-  wyr: ["Tu préfères ?", "Embrasser ton ex ou celui d’un ami ?", "Savoir qui parle dans ton dos, ou ce qui se dit ?", "Tes sextos lus à ton mariage ou à ton enterrement ?", "Une dispute mémorable ou trois heures de silence ?", "Dix minutes inoubliables ou trois heures correctes ?"],
-  bottle: ["La bouteille", "Vérité pour la personne désignée.", "Action pour la personne désignée.", "La personne désignée raconte une honte.", "La personne désignée avoue un crush.", "La personne désignée dit qui l’intimide ici."],
-  fill: ["La phrase à trou", "J’ai su que la soirée était foutue quand…", "La pire chose à crier dans un avion : …", "Le slogan honnête d’un site de rencontre : …", "Mon psy a démissionné quand je lui ai dit que…", "Ce soir, notre groupe finira…"],
-  yesno: ["Oui ou non ?", "Pourrais-tu embrasser quelqu’un d’ici ce soir ?", "As-tu déjà pleuré à cause de quelqu’un d’ici ?", "Es-tu dans le top 3 des amis de ton voisin ?", "Répondrais-tu à ton ex, là, maintenant ?"],
-  price: ["Pour combien ?", "Pour combien ton ex écrit-il ta biographie ?", "Pour combien lis-tu ta dernière drague à voix haute ?", "Pour combien dis-tu à ton crush que c’est lui ?", "Pour combien donnes-tu le nom de ton pire coup ?"],
-  flag: ["Red ou green ?", "La personne a encore les clés de chez son ex.", "La personne note le serveur, dès le premier date.", "La personne demande une note sur dix juste après.", "La personne range ses secrets dans « Impôts »."],
-  hot: ["Hot Take", "Un couple qui ne couche plus est une colocation.", "Embrasser en soirée, ce n’est pas tromper.", "Un like sur la photo d’un ex, c’est un message.", "Quand on aime, on ne dit pas tout."],
-  duel: ["Duel", "Fixez-vous. Qui sourit a perdu.", "Dites un défaut de l’autre, chacun son tour.", "Bataille de pouces. Qui perd avoue un mensonge.", "Un « oui » sur un seul souffle. Le plus long gagne."],
-  story: ["Les dossiers", "Raconte ta rupture la plus sale.", "Raconte la fois où le problème, c’était toi.", "Raconte ton pire date, en une minute.", "Raconte une soirée jurée secrète."],
-  five: ["5 secondes", "Cite trois couples possibles dans cette pièce.", "Cite trois raisons de ne jamais sortir avec ton voisin.", "Cite trois endroits où un poil n’a rien à faire.", "Cite trois mensonges qu’on dit au lit."],
-  guess: ["Devine !", "Combien de temps je tiens sans sexe ?", "De qui j’espère un message ce soir ?", "Combien de râteaux cette année ?", "Quel est mon dernier mensonge ici ?"],
-  impostor: ["L’imposteur", "Un mot chacun. L’un de vous n’a pas le même.", "Un indice chacun, puis on démasque l’imposteur.", "Qui bluffe le mieux à cette table ?"],
-  court: ["Le tribunal", "Accusation : « tu dors ? » envoyé à quatre personnes.", "Accusation : avoir quitté un lit à 5 h, sans un mot.", "Accusation : avoir emprunté le rasoir d’un ami."],
-  lie: ["Le mensonge", "Trois vérités, un mensonge : tes pires dates.", "Trois vérités, un mensonge : tes crushs au travail.", "Trois vérités, un mensonge : tes ennuis avec la police."],
-  rank: ["Classement", "Classez le groupe, du plus fidèle au moins fidèle.", "Classez le groupe, de qui finira riche à qui empruntera.", "Classez vos pires excuses pour annuler."],
-  deep: ["Deep Talk", "De qui as-tu encore peur aujourd’hui ?", "Quel « je t’aime » regrettes-tu ?", "Avec qui, ici, c’était mieux avant ?", "À qui as-tu fait le plus de mal ?"],
-  chaos: ["Tous les jeux", "Tout le monde change de place. Maintenant.", "Interdit de dire un prénom pendant trois cartes.", "La personne à ta gauche choisit ton prochain jeu.", "Un secret chacun. Le plus tiède recommence."],
+  wyr: ["Choisis ton camp", "Embrasser ton ex, ou celui d’un ami ?", "Savoir qui parle dans ton dos, ou ce qui se dit ?", "Tes sextos lus à ton mariage, ou à ton enterrement ?", "Red ou green flag : avoir encore les clés de son ex ?", "D’accord ou pas : embrasser en soirée, ce n’est pas tromper ?", "Oui ou non : répondrais-tu à ton ex, là, maintenant ?"],
+  coin: ["La pièce", "Pile : on révèle la question.", "Face : la question reste secrète."],
+  clash: ["Le ring", "Qui de vous deux est le pire coloc ? 20 secondes chacun.", "Qui ment le plus en amour ? 20 secondes chacun.", "Un seul nom reste sur le bail. 20 secondes chacun.", "Accusation : avoir quitté un lit à 5 h, sans un mot."],
+  fill: ["Écrit en secret", "J’ai su que la soirée était foutue quand…", "La pire chose à crier dans un avion : …", "Le slogan honnête d’un site de rencontre : …", "Mon psy a démissionné quand je lui ai dit que…", "Ce soir, notre groupe finira…"],
+  bazar: ["Le grand bazar", "Le dernier à toucher son nez prend un gage.", "Le premier qui rit prend un gage.", "Donnez l’heure sans regarder. Le plus loin prend un gage.", "Le moins de batterie prend un gage.", "5 secondes : cite trois mensonges qu’on dit au lit."],
+  impostor: ["L’imposteur", "Un mot chacun. Une personne n’a pas le même.", "Deux tours d’indices, puis démasquez l’imposteur.", "Qui bluffe le mieux à cette table ?"],
+  story: ["Les dossiers", "Raconte ta rupture la plus sale.", "Raconte la fois où le problème, c’était toi.", "Raconte ton pire date.", "Raconte une soirée jurée secrète."],
+  dark: ["Sous la couette", "Lumière allumée ou éteinte ? Et la vraie raison ?", "Le meilleur souvenir : c’était où ?", "Dominer, te laisser faire, ou négocier d’abord ?", "Ton fantasme, en trois mots maximum."],
+  chaos: ["Tous les jeux", "Onze jeux, une seule pile. Tirez.", "La personne à ta gauche choisit le prochain jeu.", "Interdit de dire un prénom pendant sept cartes."],
 };
 const KEYS = Object.keys(GAMES);
 const gameOf = s => (GAMES[s.game] ? s.game : "point");
@@ -480,8 +464,8 @@ function card(ctx) {
   const turn = s.turns[game] ?? 0, coin = game === "coin" ? s.coin : null;
   return {
     game, label, q: coin ? list[coin === "pile" ? 0 : 1] : list[turn % list.length],
-    next: { coin: "Lancer", bottle: "Tourner" }[game] ?? "Autre carte", other: "Autre jeu", play: "Jouer",
-    games: KEYS, icon: ctx.family === "small" && settingsOf(ctx).option !== "Cartes", spin: game === "bottle" ? s.spin : null, coin, largeText: ctx.largeText,
+    next: { coin: "Lancer" }[game] ?? "Autre carte", other: "Autre jeu", play: "Jouer",
+    games: KEYS, icon: ctx.family === "small" && settingsOf(ctx).option !== "Cartes", spin: null, coin, largeText: ctx.largeText,
   };
 }
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
@@ -490,7 +474,7 @@ widget = {
   layout: 2,
   largeText: true,
   settings: { option: { title: "Petit format", type: "list", choices: ["Icône", "Cartes"], default: "Icône" } },
-  initialState: { game: "point", turns: {}, spin: 128, coin: "pile" },
+  initialState: { game: "point", turns: {}, coin: "pile" },
   render(ctx) {
     const d = card(ctx);
     const said = d.icon ? "after., le jeu de soirée" : d.label + ". " + d.q;
@@ -509,7 +493,6 @@ widget = {
     async next(ctx) {
       const s = ctx.state, game = gameOf(s);
       s.turns[game] = ((s.turns[game] ?? 0) + 1) % 5040;
-      if (game === "bottle") s.spin = (s.spin + 45 + Math.floor(Math.random() * 271)) % 360;
       if (game === "coin") s.coin = Math.random() < 0.5 ? "pile" : "face";
     },
     async other(ctx) {
