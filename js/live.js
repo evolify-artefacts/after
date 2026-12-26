@@ -56,8 +56,8 @@
   }
   /* où peut-on jouer connecté ? 'room' dans Claude (invités), 'relay' sur un site, null sinon */
   const inClaude = () => !!(window.claude && window.claude.use);
-  async function available() { if (inClaude()) return (await claudeRoom()) ? 'room' : null; return (window.isSecureContext && window.crypto && crypto.subtle && window.WebSocket) ? 'relay' : null; }
-  async function bus(word, onObj, onState) { if (inClaude()) { const r = await claudeRoom(); if (!r) throw { code: 'noroom' }; return roomBus(r, word, onObj, onState); } if (!(window.crypto && crypto.subtle)) throw { code: 'insecure' }; return relayBus(word, onObj, onState); }
+  async function available() { if (inClaude()) return null; /* le QR doit marcher sans compte : la partie à plusieurs se joue sur le site */ return (window.isSecureContext && window.crypto && crypto.subtle && window.WebSocket) ? 'relay' : null; }
+  async function bus(word, onObj, onState) { if (inClaude()) throw { code: 'noroom' }; if (!(window.crypto && crypto.subtle)) throw { code: 'insecure' }; return relayBus(word, onObj, onState); }
 
   const rid = () => Math.random().toString(36).slice(2, 10);
   /* filtre anti-doublons : chaque émetteur numérote, on ne garde que le plus récent */
