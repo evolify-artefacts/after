@@ -53,3 +53,9 @@ Les téléphones se parlent par des relais MQTT publics et gratuits, listés dan
 - `index.html`, `css/`, `js/` : l'appli
 - `js/cards-*.js` : les cartes, `js/i18n.js` : les textes
 - `vendor/` : React, htm et le générateur de QR code
+
+## Licence
+
+[MIT](LICENSE), © 2026 Evolify : tu peux utiliser, modifier et partager cette appli, même pour un usage commercial, en gardant la mention de licence.
+
+React, htm, le générateur de QR code et les polices Anybody et Instrument Sans gardent leur propre licence libre (fichiers `LICENSE-…` dans `vendor/` et `css/`).
